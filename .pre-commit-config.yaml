@@ -1,0 +1,54 @@
+minimum_pre_commit_version: "4.2.0"
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Ruff lint
+        entry: .venv/bin/python -m ruff check
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: Ruff format
+        entry: .venv/bin/python -m ruff format --check
+        language: system
+        types: [python]
+      - id: mypy
+        name: Mypy
+        entry: .venv/bin/python -m mypy
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: check-yaml
+        name: Check YAML
+        entry: .venv/bin/python -m pre_commit_hooks.check_yaml
+        language: system
+        types: [yaml]
+      - id: check-json
+        name: Check JSON
+        entry: .venv/bin/python -m pre_commit_hooks.check_json
+        language: system
+        types: [json]
+      - id: check-toml
+        name: Check TOML
+        entry: .venv/bin/python -m pre_commit_hooks.check_toml
+        language: system
+        types: [toml]
+      - id: trailing-whitespace
+        name: Trim trailing whitespace
+        entry: .venv/bin/python -m pre_commit_hooks.trailing_whitespace_fixer
+        language: system
+        types: [text]
+      - id: end-of-file-fixer
+        name: Fix end of files
+        entry: .venv/bin/python -m pre_commit_hooks.end_of_file_fixer
+        language: system
+        types: [text]
+      - id: pytest
+        name: Offline tests before push
+        entry: .venv/bin/python -m pytest -v
+        language: system
+        stages: [pre-push]
+        pass_filenames: false
+        always_run: true

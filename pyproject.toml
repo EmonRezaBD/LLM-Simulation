@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools==78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-simulation"
+version = "0.1.0"
+description = "A step-by-step rebuild of a reusable synthetic-audience pipeline."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.5",
+    "pytest-cov==7.1.0",
+    "pytest-socket==0.7.0",
+    "pre-commit==4.2.0",
+    "pre-commit-hooks==5.0.0",
+    "ruff==0.11.6",
+    "mypy==1.15.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["synthetic_audiences*"]
+
+[tool.setuptools.package-data]
+synthetic_audiences = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "--strict-config",
+    "--strict-markers",
+    "--disable-socket",
+    "--cov=synthetic_audiences",
+    "--cov-report=term-missing",
+    "--cov-fail-under=90",
+]
+markers = ["live: explicitly enabled tests requiring an LLM provider (future step)"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["synthetic_audiences"]
+
+[tool.coverage.run]
+branch = true
