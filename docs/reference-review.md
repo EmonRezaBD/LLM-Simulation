@@ -23,10 +23,15 @@ Archive SHA-256:
 | Reference | This first increment | Reason |
 | --- | --- | --- |
 | Full runtime and Google provider installed with dev extras | Only package marker and development tools | Learn setup before introducing the engine or providers |
-| README target only | Python 3.13 metadata, version file, and CI | Consistent interpreter target |
+| Python 3.13 README target only | Python 3.11 metadata, version file, tooling, tests, and CI | Use the learner's available macOS interpreter consistently |
 | Pre-commit and commit-message hooks | Pre-commit and pytest pre-push hooks | Detect failures before publishing |
 | Independently provisioned remote hook environments | Local hooks using the pinned project environment | Same tool versions for local checks and CI |
 | Ruff ALL rules with exclusions | E/F/I/UP/B checks initially | Small initial rule set; preserve typing and formatting checks |
+
+The scaffold initially matched the reference's Python 3.13 target. At the user's
+request, it now targets Python 3.11 because that is the interpreter available on
+their Mac. Check compatibility as each reference module and runtime dependency is
+introduced; this setup change does not validate the unported reference code.
 
 ## Issues to address at their roadmap steps
 

@@ -15,12 +15,12 @@ agent, persona models, scenarios, pipeline, and CLI have not been implemented.
 
 ## Set up on macOS
 
-Have Git, Python 3.13, and VS Code installed. Then:
+Have Git, Python 3.11, and VS Code installed. Then:
 
 ```bash
 git clone https://github.com/EmonRezaBD/LLM-Simulation.git
 cd LLM-Simulation
-python3.13 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 python -m pip install --no-deps -e '.[dev]'
@@ -33,8 +33,24 @@ reinstalling. The development requirements pin tool dependencies; no LLM provide
 package or credentials are needed. The hooks use `.venv/bin/python`, matching
 macOS and Linux. Each new clone needs `pre_commit install`; hooks are local.
 
-If Python 3.13 is managed by `uv`, `uv python install 3.13` followed by
-`uv venv --python 3.13 --seed .venv` can replace the `python3.13 -m venv` command.
+If Python 3.11 is managed by `uv`, `uv python install 3.11` followed by
+`uv venv --python 3.11 --seed .venv` can replace the `python3.11 -m venv` command.
+
+If you already cloned the project and your `.venv` uses Python 3.11, keep it.
+In VS Code's terminal, from the project folder, run:
+
+```bash
+git pull --ff-only
+source .venv/bin/activate
+python --version
+python -m pip install -r requirements-dev.txt
+python -m pip install --no-deps -e '.[dev]'
+python -m pre_commit install
+python -m pytest -v
+```
+
+Check that `python --version` reports `3.11.x` before installing packages.
+The package, lint/type checks, and Linux/macOS CI all target Python 3.11.
 
 ## First debugging exercise
 

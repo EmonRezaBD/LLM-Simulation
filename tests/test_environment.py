@@ -16,4 +16,4 @@ def test_editable_package_is_installed() -> None:
 
 def test_python_target() -> None:
     """Use the same Python minor version locally and in CI."""
-    assert sys.version_info[:2] == (3, 13)
+    assert sys.version_info[:2] == (3, 11)

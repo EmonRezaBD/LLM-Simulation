@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   test:
-    name: Python 3.13 / ${{ matrix.os }}
+    name: Python 3.11 / ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: "3.11"
           cache: pip
           cache-dependency-path: requirements-dev.txt
       - name: Install the development environment

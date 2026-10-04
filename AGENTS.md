@@ -4,7 +4,7 @@ Build a reusable survey simulation library incrementally, using the uploaded
 `synthetic-audiences-master(1).zip` as a separate reference. Explain each module
 before progressing to the next roadmap step.
 
-- Use Python 3.13 and the project `.venv`.
+- Use Python 3.11 and the project `.venv`.
 - Preserve the `synthetic_audiences` package name and original layer boundaries.
 - `survey_agent/` must never import `iot_case_study/`, `cli/`, or `pipeline/`.
 - Future shared `pipeline/` operations must remain independent of IoT details.

@@ -4,7 +4,7 @@ Cycle: read the original function → explain → implement → test → debug �
 
 | Step | Increment | Checkpoint |
 | --- | --- | --- |
-| 1 | Python 3.13, editable installation, VS Code | Test passes; learner observes breakpoint |
+| 1 | Python 3.11, editable installation, VS Code | Test passes; learner observes breakpoint |
 | 2 | Local hooks and GitHub Actions | Passing suite and deliberate failure are detected |
 | 3 | Response models and configurable scales | Valid values pass; invalid values fail |
 | 4 | Survey models, JSON, identifiers, placeholders | Three-question survey loads and renders |
