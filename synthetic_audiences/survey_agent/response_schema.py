@@ -1,3 +1,4 @@
+import enum
 from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
@@ -24,3 +25,18 @@ class FreeFormTextResponse(_GenericResponseModel[str]):
     def answer_as_str(self) -> str:
         """Return the original text."""
         return self.response
+
+
+class BinaryResponseType(enum.Enum):
+    """Allowed values for a yes/no answer."""
+
+    NO = 0
+    YES = 1
+
+
+class BinaryResponse(_GenericResponseModel[BinaryResponseType]):
+    """A survey answer using the yes/no encoding."""
+
+    def answer_as_str(self) -> str:
+        """Return YES or NO for use in question text."""
+        return BinaryResponseType(self.response).name
