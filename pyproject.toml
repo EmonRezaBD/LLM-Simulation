@@ -8,7 +8,9 @@ version = "0.1.0"
 description = "A step-by-step rebuild of a reusable synthetic-audience pipeline."
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
-dependencies = []
+dependencies = [
+    "pydantic==2.12.*",
+]
 
 [project.optional-dependencies]
 dev = [

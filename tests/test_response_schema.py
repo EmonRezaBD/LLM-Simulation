@@ -1,0 +1,17 @@
+import pytest
+from pydantic import ValidationError
+
+from synthetic_audiences.survey_agent.response_schema import FreeFormTextResponse
+
+
+def test_text_response() -> None:
+    answer = FreeFormTextResponse(response="Smart TV")
+
+    assert answer.response == "Smart TV"
+    assert answer.answer_as_str() == "Smart TV"
+
+
+@pytest.mark.parametrize("payload", [{}, {"response": 123}])
+def test_invalid_text_response(payload: dict[str, object]) -> None:
+    with pytest.raises(ValidationError):
+        FreeFormTextResponse.model_validate(payload)
