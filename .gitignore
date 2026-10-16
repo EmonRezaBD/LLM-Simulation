@@ -18,3 +18,9 @@ coverage.xml
 data/
 runs/
 reference/
+
+# R / RStudio
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
