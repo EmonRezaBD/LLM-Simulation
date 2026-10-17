@@ -152,10 +152,323 @@ barplot(
 # Reset plotting layout
 par(mfrow = c(1, 1))
 
+list.files(
+  "data/raw",
+  recursive = TRUE,
+  full.names = TRUE
+)
+
+# --------------------------------------------------
+# Load processed synthetic data
+# --------------------------------------------------
+
+# This file contains all three replications from:
+# Gemini 3.6 Flash + Demographic grounding.
+#
+# Each replication will be compared separately
+# against the same 130-person human dataset.
+
+synthetic <- read.csv(
+  "data/processed/M1__flash36__demographic__t1.0.csv",
+  check.names = FALSE
+)
+
+table(synthetic$rep)
+
+# --------------------------------------------------
+# Visualize synthetic construct distributions
+# --------------------------------------------------
+
+# The purpose of these plots is to understand:
+# - where the synthetic responses are centered
+# - how much variation exists
+# - whether the three reps look similar
+# - whether any construct has collapsed to one value
+#
+# Each construct is plotted separately.
+# Rep1, Rep2, and Rep3 remain separate.
 
 
+# Use a multi-panel plotting layout.
+# Seven constructs + Block Decision = 8 plots.
+
+par(mfrow = c(3, 3))
 
 
+# --------------------------------------------------
+# Trust Confirmation
+# --------------------------------------------------
+
+boxplot(
+  TrustConfirmation ~ rep,
+  data = synthetic,
+  ylim = c(1, 7),
+  main = "Trust Confirmation",
+  xlab = "Replication",
+  ylab = "Score"
+)
+
+
+# --------------------------------------------------
+# Satisfaction
+# --------------------------------------------------
+
+boxplot(
+  SatisfactionScore ~ rep,
+  data = synthetic,
+  ylim = c(1, 7),
+  main = "Satisfaction",
+  xlab = "Replication",
+  ylab = "Score"
+)
+
+
+# --------------------------------------------------
+# Continuance Intention
+# --------------------------------------------------
+
+boxplot(
+  ContinuanceIntention ~ rep,
+  data = synthetic,
+  ylim = c(1, 7),
+  main = "Continuance Intention",
+  xlab = "Replication",
+  ylab = "Score"
+)
+
+
+# --------------------------------------------------
+# Self-Efficacy
+# --------------------------------------------------
+
+boxplot(
+  SelfEfficacy ~ rep,
+  data = synthetic,
+  ylim = c(1, 7),
+  main = "Self-Efficacy",
+  xlab = "Replication",
+  ylab = "Score"
+)
+
+
+# --------------------------------------------------
+# Collection Concern
+# --------------------------------------------------
+
+boxplot(
+  CollectionConcern ~ rep,
+  data = synthetic,
+  ylim = c(1, 7),
+  main = "Collection Concern",
+  xlab = "Replication",
+  ylab = "Score"
+)
+
+
+# --------------------------------------------------
+# Awareness
+# --------------------------------------------------
+
+boxplot(
+  Awareness ~ rep,
+  data = synthetic,
+  ylim = c(1, 7),
+  main = "Awareness",
+  xlab = "Replication",
+  ylab = "Score"
+)
+
+
+# --------------------------------------------------
+# Expectations
+# --------------------------------------------------
+
+boxplot(
+  Expectations ~ rep,
+  data = synthetic,
+  ylim = c(1, 7),
+  main = "Expectations",
+  xlab = "Replication",
+  ylab = "Score"
+)
+
+
+# --------------------------------------------------
+# Block Decision
+# --------------------------------------------------
+
+# Calculate the block rate separately for each rep.
+
+synthetic_block_rates <- tapply(
+  synthetic$BlockDecision,
+  synthetic$rep,
+  mean
+)
+
+barplot(
+  synthetic_block_rates,
+  ylim = c(0, 1),
+  main = "Block Rate",
+  xlab = "Replication",
+  ylab = "Proportion Blocking"
+)
+
+
+# --------------------------------------------------
+# Reset plot layout
+# --------------------------------------------------
+
+par(mfrow = c(1, 1))
+
+# --------------------------------------------------
+# Compare human and synthetic distributions
+# --------------------------------------------------
+
+# The purpose of these plots is to visually compare
+# each synthetic replication directly against the
+# same human reference distribution.
+#
+# Human is always the benchmark.
+#
+# We keep Rep1, Rep2, and Rep3 separate so that
+# replication variability remains visible.
+
+
+# --------------------------------------------------
+# Function to compare one construct
+# --------------------------------------------------
+
+plot_human_vs_synthetic <- function(construct, title) {
+  
+  # Combine the human scores and the three
+  # synthetic replications into one vector.
+  
+  values <- c(
+    human[[construct]],
+    synthetic[
+      synthetic$rep == "rep1",
+      construct
+    ],
+    synthetic[
+      synthetic$rep == "rep2",
+      construct
+    ],
+    synthetic[
+      synthetic$rep == "rep3",
+      construct
+    ]
+  )
+  
+  
+  # Create labels showing where each score came from.
+  
+  source <- c(
+    rep("Human", nrow(human)),
+    rep("Rep1", sum(synthetic$rep == "rep1")),
+    rep("Rep2", sum(synthetic$rep == "rep2")),
+    rep("Rep3", sum(synthetic$rep == "rep3"))
+  )
+  
+  
+  # Draw the comparison.
+  
+  boxplot(
+    values ~ source,
+    ylim = c(1, 7),
+    main = title,
+    xlab = "",
+    ylab = "Score"
+  )
+}
+
+# --------------------------------------------------
+# Plot all seven constructs
+# --------------------------------------------------
+
+par(mfrow = c(3, 3))
+
+
+plot_human_vs_synthetic(
+  "TrustConfirmation",
+  "Trust Confirmation"
+)
+
+
+plot_human_vs_synthetic(
+  "SatisfactionScore",
+  "Satisfaction"
+)
+
+
+plot_human_vs_synthetic(
+  "ContinuanceIntention",
+  "Continuance Intention"
+)
+
+
+plot_human_vs_synthetic(
+  "SelfEfficacy",
+  "Self-Efficacy"
+)
+
+
+plot_human_vs_synthetic(
+  "CollectionConcern",
+  "Collection Concern"
+)
+
+
+plot_human_vs_synthetic(
+  "Awareness",
+  "Awareness"
+)
+
+
+plot_human_vs_synthetic(
+  "Expectations",
+  "Expectations"
+)
+
+# --------------------------------------------------
+# Human vs synthetic Block Rate
+# --------------------------------------------------
+
+block_comparison <- c(
+  Human = mean(
+    human$`Block Decision`
+  ),
+  
+  Rep1 = mean(
+    synthetic$BlockDecision[
+      synthetic$rep == "rep1"
+    ]
+  ),
+  
+  Rep2 = mean(
+    synthetic$BlockDecision[
+      synthetic$rep == "rep2"
+    ]
+  ),
+  
+  Rep3 = mean(
+    synthetic$BlockDecision[
+      synthetic$rep == "rep3"
+    ]
+  )
+)
+
+
+barplot(
+  block_comparison,
+  ylim = c(0, 1),
+  main = "Block Rate",
+  ylab = "Proportion Blocking"
+)
+
+
+# Reset plotting layout
+
+par(mfrow = c(1, 1))
 
 
 
