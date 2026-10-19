@@ -28,11 +28,12 @@ library(transport)
 # Step 1: Cell configuration
 # --------------------------------------------------
 
-cell_id <- "M1_flash36_demographic_t1.0"
+#cell_id <- "M1_flash36_demographic_t1.0"
+cell_id <- "A1__flash36__behavioral-short__t1.0__history-off"
 
 model_name <- "Gemini 3.6 Flash"
 
-grounding_name <- "Demographic"
+grounding_name <- "Behavioral-short"
 
 processed_file <- file.path(
   "data",
@@ -44,6 +45,12 @@ results_dir <- file.path(
   "results",
   cell_id
 )
+
+file.exists(processed_file)
+
+dim(synthetic)
+
+table(synthetic$rep)
 # --------------------------------------------------
 # Check that the processed file exists
 # --------------------------------------------------
@@ -411,6 +418,13 @@ overall_w1_sd <- sd(
 overall_w1_mean
 overall_w1_sd
 
+w1_summary
+
+overall_w1_by_rep
+
+overall_w1_mean
+
+overall_w1_sd
 # --------------------------------------------------
 # Step 9: Calculate Absolute Block-Rate Difference
 # --------------------------------------------------
@@ -467,7 +481,7 @@ block_diff_mean <- mean(
 block_diff_sd <- sd(
   synthetic_block_rates$Block_Rate_Difference
 )
-
+synthetic_block_rates
 block_diff_mean
 block_diff_sd
 
@@ -577,7 +591,12 @@ overall_mae_sd <- sd(
   overall_mae_by_rep$Mean_MAE
 )
 
+mae_summary
+
+overall_mae_by_rep
+
 overall_mae_mean
+
 overall_mae_sd
 
 # --------------------------------------------------
@@ -630,7 +649,10 @@ exact_agreement_sd <- sd(
   exact_agreement_by_rep$Exact_Agreement
 )
 
+exact_agreement_by_rep
+
 exact_agreement_mean
+
 exact_agreement_sd
 
 # --------------------------------------------------
