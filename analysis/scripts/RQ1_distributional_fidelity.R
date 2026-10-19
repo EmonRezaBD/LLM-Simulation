@@ -1,5 +1,15 @@
 #RQ1: RQ1 (Distributional Fidelity). Do LLM-based synthetic participants reproduce the distributions of key constructs observed in the human sample?
 
+# --------------------------------------------------
+# Package for Wasserstein-1 distance
+# --------------------------------------------------
+
+# The transport package provides the official
+# wasserstein1d() implementation used to compare
+# human and synthetic empirical distributions.
+
+library(transport)
+
 #lib
 library(readxl)
 
@@ -471,21 +481,261 @@ barplot(
 par(mfrow = c(1, 1))
 
 
+ 
+??wasserstein1d #finding wasserstein package
 
 
+# --------------------------------------------------
+# Test W1 on one construct and one replication
+# --------------------------------------------------
+
+# Select Trust Confirmation scores from Rep1.
 
 
+rep1_trust <- synthetic$TrustConfirmation[
+  synthetic$rep == "rep1"
+]
+
+# Compare the Rep1 distribution with the
+# human Trust Confirmation distribution.
+w1_trust_rep1 <- transport::wasserstein1d(
+  human$TrustConfirmation,
+  rep1_trust,
+  p=1
+)
+
+w1_trust_rep1
+
+# --------------------------------------------------
+# Visualize the W1 comparison
+# Trust Confirmation: Human vs Rep1
+# --------------------------------------------------
+
+# W1 = 1.811538 for this comparison.
+#
+# The ECDF plot shows the two empirical
+# distributions used to calculate W1.
+#
+# Greater separation between the curves indicates
+# greater distributional difference.
+
+plot(
+  ecdf(human$TrustConfirmation),
+  main = "Trust Confirmation: Human vs Rep1",
+  xlab = "Trust Confirmation Score",
+  ylab = "Cumulative Proportion",
+  xlim = c(1, 7),
+  verticals = TRUE,
+  do.points = FALSE
+)
+
+lines(
+  ecdf(rep1_trust),
+  verticals = TRUE,
+  do.points = FALSE,
+  lty = 2
+)
+
+legend(
+  "bottomright",
+  legend = c(
+    "Human",
+    "Synthetic Rep1"
+  ),
+  lty = c(1, 2)
+)
+
+# --------------------------------------------------
+# Trust Confirmation: Human vs Rep2
+# --------------------------------------------------
+
+rep2_trust <- synthetic$TrustConfirmation[
+  synthetic$rep == "rep2"
+]
+
+w1_trust_rep2 <- transport::wasserstein1d(
+  human$TrustConfirmation,
+  rep2_trust,
+  p = 1
+)
+
+w1_trust_rep2
+
+# --------------------------------------------------
+# Trust Confirmation: Human vs Rep3
+# --------------------------------------------------
+
+rep3_trust <- synthetic$TrustConfirmation[
+  synthetic$rep == "rep3"
+]
+
+w1_trust_rep3 <- transport::wasserstein1d(
+  human$TrustConfirmation,
+  rep3_trust,
+  p = 1
+)
+
+w1_trust_rep3
 
 
+# --------------------------------------------------
+# Summarize Trust Confirmation W1 across reps
+# --------------------------------------------------
+
+trust_w1_values <- c(
+  w1_trust_rep1,
+  w1_trust_rep2,
+  w1_trust_rep3
+)
+
+trust_w1_mean <- mean(
+  trust_w1_values
+)
+
+trust_w1_sd <- sd(
+  trust_w1_values
+)
+
+trust_w1_mean
+trust_w1_sd
 
 
+# --------------------------------------------------
+# Satisfaction W1 for each replication
+# --------------------------------------------------
 
+w1_satisfaction_rep1 <- transport::wasserstein1d(
+  human$SatisfactionScore,
+  synthetic$SatisfactionScore[
+    synthetic$rep == "rep1"
+  ],
+  p = 1
+)
 
+w1_satisfaction_rep2 <- transport::wasserstein1d(
+  human$SatisfactionScore,
+  synthetic$SatisfactionScore[
+    synthetic$rep == "rep2"
+  ],
+  p = 1
+)
 
+w1_satisfaction_rep3 <- transport::wasserstein1d(
+  human$SatisfactionScore,
+  synthetic$SatisfactionScore[
+    synthetic$rep == "rep3"
+  ],
+  p = 1
+)
 
+w1_satisfaction_rep1
+w1_satisfaction_rep2
+w1_satisfaction_rep3
 
+# --------------------------------------------------
+# Summarize Satisfaction W1 across reps
+# --------------------------------------------------
 
+satisfaction_w1_values <- c(
+  w1_satisfaction_rep1,
+  w1_satisfaction_rep2,
+  w1_satisfaction_rep3
+)
 
+satisfaction_w1_mean <- mean(
+  satisfaction_w1_values
+)
+
+satisfaction_w1_sd <- sd(
+  satisfaction_w1_values
+)
+
+satisfaction_w1_mean
+satisfaction_w1_sd
+
+# --------------------------------------------------
+# Calculate W1 for all constructs and all reps
+# --------------------------------------------------
+
+# This loop:
+# 1. goes through each construct
+# 2. calculates W1 for every replication
+# 3. calculates the mean W1 across reps
+# 4. calculates the SD across reps
+
+w1_results <- lapply(
+  construct_names,
+  function(construct) {
+    
+    # Calculate W1 separately for each replication.
+    rep_w1 <- sapply(
+      unique(synthetic$rep),
+      function(rep_name) {
+        
+        synthetic_rep <- synthetic[
+          synthetic$rep == rep_name,
+        ]
+        
+        transport::wasserstein1d(
+          human[[construct]],
+          synthetic_rep[[construct]],
+          p = 1
+        )
+      }
+    )
+    
+    # Return the rep-level values plus summary.
+    data.frame(
+      Construct = construct,
+      Rep1 = rep_w1["rep1"],
+      Rep2 = rep_w1["rep2"],
+      Rep3 = rep_w1["rep3"],
+      Mean_W1 = mean(rep_w1),
+      SD_W1 = sd(rep_w1)
+    )
+  }
+)
+
+# --------------------------------------------------
+# Combine all construct results into one table
+# --------------------------------------------------
+
+w1_summary <- do.call(
+  rbind,
+  w1_results
+)
+
+rownames(w1_summary) <- NULL
+
+w1_summary
+
+# --------------------------------------------------
+# Overall W1 for this model-grounding cell
+# --------------------------------------------------
+
+# Average the seven construct W1 values
+# separately within each replication.
+
+overall_w1_by_rep <- c(
+  Rep1 = mean(w1_summary$Rep1),
+  Rep2 = mean(w1_summary$Rep2),
+  Rep3 = mean(w1_summary$Rep3)
+)
+
+overall_w1_by_rep
+
+# Mean and SD across replications
+
+overall_w1_mean <- mean(
+  overall_w1_by_rep
+)
+
+overall_w1_sd <- sd(
+  overall_w1_by_rep
+)
+
+overall_w1_mean
+overall_w1_sd
 
 
 
