@@ -737,7 +737,460 @@ overall_w1_sd <- sd(
 overall_w1_mean
 overall_w1_sd
 
+# --------------------------------------------------
+# RQ1: Absolute Block-Rate Difference
+# --------------------------------------------------
+
+# First calculate the human block rate.
+#
+# Block Decision:
+# 0 = No Block
+# 1 = Block
+#
+# Because the variable is binary, its mean is
+# equal to the proportion of participants who block.
+
+human_block_rate <- mean(
+  human$`Block Decision`
+)
+
+human_block_rate
+
+# Calculate the block rate separately
+# for each synthetic replication.
+
+synthetic_block_rates <- tapply(
+  synthetic$BlockDecision,
+  synthetic$rep,
+  mean
+)
+
+synthetic_block_rates
+
+# --------------------------------------------------
+# Absolute Block-Rate Difference
+# --------------------------------------------------
+
+# Compare each synthetic block rate with
+# the same human block rate.
+#
+# Lower difference = better behavioral fidelity.
+# 0 = perfect match.
+
+block_rate_difference <- abs(
+  synthetic_block_rates - human_block_rate
+)
+
+block_rate_difference
+
+# --------------------------------------------------
+# Summarize Block-Rate Difference across reps
+# --------------------------------------------------
+
+block_diff_mean <- mean(
+  block_rate_difference
+)
+
+block_diff_sd <- sd(
+  block_rate_difference
+)
+
+block_diff_mean
+block_diff_sd
+
+
+# --------------------------------------------------
+# Create explicit human-synthetic participant pairing
+# --------------------------------------------------
+
+# According to the study design:
+# Human row 1 = Person 1
+# Human row 2 = Person 2
+# ...
+# Human row 130 = Person 130
+#
+# Each synthetic replication preserves the same order:
+# Synthetic row 1 = synthetic version of Person 1,
+# Synthetic row 2 = synthetic version of Person 2,
+# etc.
+
+human$person_index <- seq_len(
+  nrow(human)
+)
+
+
+# Create the same 1-130 index separately
+# inside each synthetic replication.
+
+synthetic$person_index <- ave(
+  seq_len(nrow(synthetic)),
+  synthetic$rep,
+  FUN = seq_along
+)
+
+# Check pairing index for each replication
+
+tapply(
+  synthetic$person_index,
+  synthetic$rep,
+  range
+)
+
+# --------------------------------------------------
+# Test MAE on one construct and one replication
+# --------------------------------------------------
+
+# Select Rep1 while preserving participant order.
+
+rep1 <- synthetic[
+  synthetic$rep == "rep1",
+]
+
+# MAE compares each matched synthetic participant
+# directly with the corresponding human participant.
+#
+# actual    = human score
+# predicted = synthetic score
+
+mae_trust_rep1 <- Metrics::mae(
+  actual = human$TrustConfirmation,
+  predicted = rep1$TrustConfirmation
+)
+
+mae_trust_rep1
+
+# --------------------------------------------------
+# Manually verify Trust Confirmation MAE
+# --------------------------------------------------
+
+# Calculate the absolute error for each
+# matched human-synthetic participant.
+
+trust_absolute_errors <- abs(
+  human$TrustConfirmation -
+    rep1$TrustConfirmation
+)
+
+# Inspect the first few participant-level errors.
+
+head(
+  trust_absolute_errors,
+  10
+)
+
+# Average the 130 absolute errors.
+
+manual_mae_trust_rep1 <- mean(
+  trust_absolute_errors
+)
+
+manual_mae_trust_rep1
+
+mae_trust_rep1
+manual_mae_trust_rep1
+
+# --------------------------------------------------
+# Calculate MAE for all constructs and all reps
+# --------------------------------------------------
+
+# This loop:
+# 1. goes through each construct
+# 2. compares matched human and synthetic participants
+# 3. calculates MAE separately for each replication
+# 4. summarizes the rep-level MAE values
+
+mae_results <- lapply(
+  construct_names,
+  function(construct) {
+    
+    rep_mae <- sapply(
+      unique(synthetic$rep),
+      function(rep_name) {
+        
+        synthetic_rep <- synthetic[
+          synthetic$rep == rep_name,
+        ]
+        
+        Metrics::mae(
+          actual = human[[construct]],
+          predicted = synthetic_rep[[construct]]
+        )
+      }
+    )
+    
+    data.frame(
+      Construct = construct,
+      Rep1 = rep_mae["rep1"],
+      Rep2 = rep_mae["rep2"],
+      Rep3 = rep_mae["rep3"],
+      Mean_MAE = mean(rep_mae),
+      SD_MAE = sd(rep_mae)
+    )
+  }
+)
+
+# --------------------------------------------------
+# Combine MAE results into one table
+# --------------------------------------------------
+
+mae_summary <- do.call(
+  rbind,
+  mae_results
+)
+
+rownames(mae_summary) <- NULL
+
+mae_summary
+
+
+# --------------------------------------------------
+# Overall MAE for this model-grounding cell
+# --------------------------------------------------
+
+# Average the seven construct MAE values
+# separately within each replication.
+
+overall_mae_by_rep <- c(
+  Rep1 = mean(mae_summary$Rep1),
+  Rep2 = mean(mae_summary$Rep2),
+  Rep3 = mean(mae_summary$Rep3)
+)
+
+overall_mae_by_rep
+
+overall_mae_mean <- mean(
+  overall_mae_by_rep
+)
+
+overall_mae_sd <- sd(
+  overall_mae_by_rep
+)
+
+overall_mae_mean
+overall_mae_sd
 
 
 
+# --------------------------------------------------
+# Exact Agreement for Block Decision
+# Rep1 only
+# --------------------------------------------------
 
+# Compare each synthetic participant's block decision
+# with the matched human participant's decision.
+
+exact_agreement_rep1 <- mean(
+  human$`Block Decision` ==
+    rep1$BlockDecision
+)
+
+exact_agreement_rep1
+
+
+# --------------------------------------------------
+# Manually verify Exact Agreement for Rep1
+# --------------------------------------------------
+
+# Count how many paired human-synthetic decisions match.
+
+rep1_matches <- sum(
+  human$`Block Decision` ==
+    rep1$BlockDecision
+)
+
+rep1_matches
+
+
+# Convert the number of matches into a proportion.
+
+manual_exact_agreement_rep1 <- rep1_matches / nrow(human)
+
+manual_exact_agreement_rep1
+
+# --------------------------------------------------
+# Exact Agreement for all replications
+# --------------------------------------------------
+
+exact_agreement_by_rep <- sapply(
+  unique(synthetic$rep),
+  function(rep_name) {
+    
+    synthetic_rep <- synthetic[
+      synthetic$rep == rep_name,
+    ]
+    
+    mean(
+      human$`Block Decision` ==
+        synthetic_rep$BlockDecision
+    )
+  }
+)
+
+exact_agreement_by_rep
+
+
+# --------------------------------------------------
+# Summarize Exact Agreement across reps
+# --------------------------------------------------
+
+exact_agreement_mean <- mean(
+  exact_agreement_by_rep
+)
+
+exact_agreement_sd <- sd(
+  exact_agreement_by_rep
+)
+
+exact_agreement_mean
+exact_agreement_sd
+
+# --------------------------------------------------
+# Final RQ1 summary for this cell
+# --------------------------------------------------
+
+# Combine the four headline RQ1 metrics into
+# one compact row for later comparison with
+# other model-grounding cells.
+
+rq1_cell_summary <- data.frame(
+  
+  Cell = "M1_flash36_demographic_t1.0",
+  
+  Model = "Gemini 3.6 Flash",
+  
+  Grounding = "Demographic",
+  
+  Mean_W1 = overall_w1_mean,
+  
+  SD_W1 = overall_w1_sd,
+  
+  Block_Rate_Difference = block_diff_mean,
+  
+  SD_Block_Rate_Difference = block_diff_sd,
+  
+  Mean_MAE = overall_mae_mean,
+  
+  SD_MAE = overall_mae_sd,
+  
+  Exact_Agreement = exact_agreement_mean,
+  
+  SD_Exact_Agreement = exact_agreement_sd
+)
+
+rq1_cell_summary
+
+
+
+# --------------------------------------------------
+# Save RQ1 headline result for this cell
+# --------------------------------------------------
+
+# Save the four main RQ1 metrics so this row can
+# later be combined with results from all other
+# model-grounding configurations.
+
+write.csv(
+  rq1_cell_summary,
+  "results/RQ1_M1_flash36_demographic_summary.csv",
+  row.names = FALSE
+)
+file.exists(
+  "results/RQ1_M1_flash36_demographic_summary.csv"
+)
+
+# --------------------------------------------------
+# Create results folder for this cell
+# --------------------------------------------------
+
+cell_results_dir <- file.path(
+  "results",
+  "M1_flash36_demographic_t1.0"
+)
+
+dir.create(
+  cell_results_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+dir.exists(cell_results_dir)
+
+write.csv(
+  rq1_cell_summary,
+  file.path(
+    cell_results_dir,
+    "rq1_summary.csv"
+  ),
+  row.names = FALSE
+)
+
+# --------------------------------------------------
+# Save construct-level W1 results
+# --------------------------------------------------
+
+write.csv(
+  w1_summary,
+  file.path(
+    cell_results_dir,
+    "w1_by_construct.csv"
+  ),
+  row.names = FALSE
+)
+file.exists(
+  file.path(
+    cell_results_dir,
+    "w1_by_construct.csv"
+  )
+)
+
+# --------------------------------------------------
+# Save construct-level MAE results
+# --------------------------------------------------
+
+write.csv(
+  mae_summary,
+  file.path(
+    cell_results_dir,
+    "mae_by_construct.csv"
+  ),
+  row.names = FALSE
+)
+
+file.exists(
+  file.path(
+    cell_results_dir,
+    "mae_by_construct.csv"
+  )
+)
+
+
+# --------------------------------------------------
+# Save rep-level behavioral RQ1 results
+# --------------------------------------------------
+
+behavior_summary <- data.frame(
+  Rep = names(synthetic_block_rates),
+  
+  Synthetic_Block_Rate = as.numeric(
+    synthetic_block_rates
+  ),
+  
+  Block_Rate_Difference = as.numeric(
+    block_rate_difference
+  ),
+  
+  Exact_Agreement = as.numeric(
+    exact_agreement_by_rep
+  )
+)
+
+behavior_summary
+
+write.csv(
+  behavior_summary,
+  file.path(
+    cell_results_dir,
+    "behavior_by_rep.csv"
+  ),
+  row.names = FALSE
+)
