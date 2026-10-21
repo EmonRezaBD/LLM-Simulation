@@ -1,0 +1,5 @@
+"Outcome","Outcome_Type","Metric","HighAd_Mean","LowAd_Mean","Effect","CI_Lower","CI_Upper","Direction","Significant_05"
+"Trust Confirmation","Attitude","Cohen's d",4.52307692307692,4.85384615384615,-0.235410491802755,-0.579959544243715,0.110051132413432,"Negative","No"
+"Satisfaction","Attitude","Cohen's d",5.27692307692308,5.33333333333333,-0.041014922978793,-0.38477197173881,0.302902145635414,"Negative","No"
+"Continuance Intention","Behavior Proxy","Cohen's d",6.17435897435897,6.28717948717949,-0.128359144250272,-0.472268284943206,0.21604991034703,"Negative","No"
+"Block Decision","Behavior Proxy","Risk Difference",0.584615384615385,0.553846153846154,0.0307692307692308,-0.154777638265991,0.216316099804452,"Positive","No"
