@@ -1,0 +1,2 @@
+Cell,Model,Grounding,Mean_W1,SD_W1,Block_Rate_Difference,SD_Block_Rate_Difference,Mean_MAE,SD_MAE,Exact_Agreement,SD_Exact_Agreement
+M3__deepseekv4__behavioral-short__t1.0,Deepseek V4,Behavioral-shortn,0.654578755,0.059443592,0.465384615,0.005439283,1.107600733,0.013209687,0.442307692,0.005439283

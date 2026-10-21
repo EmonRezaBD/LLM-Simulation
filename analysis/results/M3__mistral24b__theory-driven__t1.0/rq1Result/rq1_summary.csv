@@ -1,0 +1,2 @@
+"Cell","Model","Grounding","Mean_W1","SD_W1","Block_Rate_Difference","SD_Block_Rate_Difference","Mean_MAE","SD_MAE","Exact_Agreement","SD_Exact_Agreement"
+"M3__mistral24b__theory-driven__t1.0","Mistral 124b","Theory-driven",1.20595238095238,0.0635878076121968,0.296153846153846,0.0489535463898379,1.55970695970696,0.0432552499846716,0.45,0.027196414661021

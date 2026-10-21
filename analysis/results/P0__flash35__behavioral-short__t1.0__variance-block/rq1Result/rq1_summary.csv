@@ -1,0 +1,2 @@
+"Cell","Model","Grounding","Mean_W1","SD_W1","Block_Rate_Difference","SD_Block_Rate_Difference","Mean_MAE","SD_MAE","Exact_Agreement","SD_Exact_Agreement"
+"P0__flash35__behavioral-short__t1.0__variance-block","Flas 3.5","Behavioral-short",0.837234432234432,0.00935245789350515,0.0676923076923077,0.0284719315743412,1.07668498168498,0.0156722682965661,0.516923076923077,0.0226890480057733

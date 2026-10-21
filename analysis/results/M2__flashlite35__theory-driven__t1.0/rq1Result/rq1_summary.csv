@@ -1,0 +1,2 @@
+Cell,Model,Grounding,Mean_W1,SD_W1,Block_Rate_Difference,SD_Block_Rate_Difference,Mean_MAE,SD_MAE,Exact_Agreement,SD_Exact_Agreement
+M2__flashlite35__theory-driven__t1.0,Gemini 3.5 Flashlite,Theory-driven,0.778571429,0.001838357,0.564102564,0.004441156,0.997802198,0.011189787,0.435897436,0.004441156

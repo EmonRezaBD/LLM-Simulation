@@ -1,0 +1,2 @@
+"Cell","Model","Grounding","Mean_W1","SD_W1","Block_Rate_Difference","SD_Block_Rate_Difference","Mean_MAE","SD_MAE","Exact_Agreement","SD_Exact_Agreement"
+"M3__qwen30b__demographic__t1.0","Qwen 30b","Demographic",1.05315934065934,0.0188432301579933,0.0884615384615384,0.027196414661021,1.36643772893773,0.0347725587451627,0.488461538461539,0.0489535463898379

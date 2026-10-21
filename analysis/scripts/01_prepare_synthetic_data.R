@@ -26,15 +26,15 @@
 # Change only these configuration values when
 # preparing another model-grounding cell.
 
-cell_id <- "A1__flash36__behavioral-short__t1.0__history-off"
+cell_id <- "P4__flash36__demographic__t1.0__priors"
 
-model_name <- "Gemini 3.6 Flash"
+model_name <- "Flash 3.6"
 
-grounding_name <- "Behavioral-short"
+grounding_name <- "Demographic"
 
-temperature_value <- 1.0
+temperature_value <- 0.1
 
-ablation_name <- "History off"
+ablation_name <- "priors"
 
 
 # Build the synthetic-data folder path automatically.

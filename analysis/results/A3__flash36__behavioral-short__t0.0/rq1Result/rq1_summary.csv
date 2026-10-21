@@ -1,0 +1,2 @@
+"Cell","Model","Grounding","Mean_W1","SD_W1","Block_Rate_Difference","SD_Block_Rate_Difference","Mean_MAE","SD_MAE","Exact_Agreement","SD_Exact_Agreement"
+"A3__flash36__behavioral-short__t0.0","Gemini 3.6 Flash","Behavioral-short",0.710485347985348,0.00200735441545631,0.207692307692308,0.0108785658644084,0.933104395604396,0.0163826021648531,0.476923076923077,0

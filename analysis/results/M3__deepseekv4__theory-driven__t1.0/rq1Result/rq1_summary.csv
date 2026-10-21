@@ -1,0 +1,2 @@
+"Cell","Model","Grounding","Mean_W1","SD_W1","Block_Rate_Difference","SD_Block_Rate_Difference","Mean_MAE","SD_MAE","Exact_Agreement","SD_Exact_Agreement"
+"M3__deepseekv4__theory-driven__t1.0","Deepseek V4","Theory-driven",0.834432234432234,0.00815892439830637,0.546153846153846,0.0217571317288168,1.21126373626374,0.00129506736481052,0.423076923076923,0.0217571317288168

@@ -1,0 +1,15 @@
+"Construct","Rep","MAE"
+"TrustConfirmation","rep1",1.45
+"TrustConfirmation","rep2",1.55961538461538
+"SatisfactionScore","rep1",1.05384615384615
+"SatisfactionScore","rep2",1.08717948717949
+"ContinuanceIntention","rep1",0.751282051282051
+"ContinuanceIntention","rep2",0.725641025641026
+"SelfEfficacy","rep1",0.543589743589744
+"SelfEfficacy","rep2",0.535897435897436
+"CollectionConcern","rep1",0.842307692307692
+"CollectionConcern","rep2",0.894230769230769
+"Awareness","rep1",0.507692307692308
+"Awareness","rep2",0.48974358974359
+"Expectations","rep1",1.27948717948718
+"Expectations","rep2",1.44615384615385

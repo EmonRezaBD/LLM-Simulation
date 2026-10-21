@@ -1,0 +1,2 @@
+"Cell","Model","Grounding","Mean_W1","SD_W1","Block_Rate_Difference","SD_Block_Rate_Difference","Mean_MAE","SD_MAE","Exact_Agreement","SD_Exact_Agreement"
+"M2__flashlite35__behavioral-short__t1.0","Gemini 3.5 Flashlite","Behavioral-short",0.887179487179487,0.00629074889948562,0.569230769230769,0,1.03382173382173,0.0143315262124959,0.430769230769231,0

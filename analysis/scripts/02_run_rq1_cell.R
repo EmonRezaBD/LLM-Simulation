@@ -29,11 +29,32 @@ library(transport)
 # --------------------------------------------------
 
 #cell_id <- "M1_flash36_demographic_t1.0"
-cell_id <- "A1__flash36__behavioral-short__t1.0__history-off"
+#cell_id <- "A1__flash36__behavioral-short__t1.0__history-off" 
+#cell_id <- "A2__flash36__behavioral-short__t1.0__thoughts-replayed" 
+#cell_id <- "A3__flash36__behavioral-short__t0.0"
+#cell_id <- "A4__flash36__behavioral-short__t0.7"
+#cell_id <- "M1__flash36__behavioral-short__t1.0" 
+#cell_id <- "M1__flash36__theory-driven__t1.0" 
+#cell_id <- "M2__flashlite35__behavioral-short__t1.0"  
+#cell_id <- "M2__flashlite35__demographic__t1.0"
+#cell_id <- "M2__flashlite35__theory-driven__t1.0" 
+#cell_id <- "M3__deepseekv4__behavioral-short__t1.0" 
+#cell_id <- "M3__deepseekv4__demographic__t1.0" 
+#cell_id <- "M3__deepseekv4__theory-driven__t1.0" 
+#cell_id <- "M3__mistral24b__behavioral-short__t1.0" 
+#cell_id <- "M3__mistral24b__demographic__t1.0" 
+#cell_id <- "M3__mistral24b__theory-driven__t1.0" 
+#cell_id <- "M3__qwen30b__behavioral-short__t1.0" 
+#cell_id <- "M3__qwen30b__demographic__t1.0" 
+#cell_id <- "M3__qwen30b__theory-driven__t1.0" 
+#cell_id <- "P0__flash35__behavioral-short__t1.0__variance-block" 
+#cell_id <- "P4__flash36__behavioral-short__t1.0__priors" 
+cell_id <- "P4__flash36__demographic__t1.0__priors"
 
-model_name <- "Gemini 3.6 Flash"
 
-grounding_name <- "Behavioral-short"
+model_name <- "Flas 3.6"
+
+grounding_name <- "Demographic"
 
 processed_file <- file.path(
   "data",
@@ -43,7 +64,8 @@ processed_file <- file.path(
 
 results_dir <- file.path(
   "results",
-  cell_id
+  cell_id,
+  "rq1Result"
 )
 
 file.exists(processed_file)

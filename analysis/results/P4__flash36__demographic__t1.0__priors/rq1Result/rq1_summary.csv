@@ -1,0 +1,2 @@
+"Cell","Model","Grounding","Mean_W1","SD_W1","Block_Rate_Difference","SD_Block_Rate_Difference","Mean_MAE","SD_MAE","Exact_Agreement","SD_Exact_Agreement"
+"P4__flash36__demographic__t1.0__priors","Flas 3.6","Demographic",0.45006105006105,0.00359988351350564,0.430769230769231,0,0.638583638583639,0.0013746434980705,0.569230769230769,0
