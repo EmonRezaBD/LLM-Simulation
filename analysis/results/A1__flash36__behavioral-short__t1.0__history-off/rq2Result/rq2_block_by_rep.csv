@@ -1,0 +1,3 @@
+"Cell","rep","Outcome","Metric","High_Block_Rate","Low_Block_Rate","Effect","CI_Lower","CI_Upper","P_Value","Significant_05","Saturated"
+"A1__flash36__behavioral-short__t1.0__history-off","rep1","Block Decision","Risk Difference",0.553846153846154,0.446153846153846,0.107692307692308,-0.0785927958444732,0.293977411229089,0.292584140273833,"No",FALSE
+"A1__flash36__behavioral-short__t1.0__history-off","rep2","Block Decision","Risk Difference",0.6,0.446153846153846,0.153846153846154,-0.0312067743686903,0.338899082060998,0.114017903812887,"No",FALSE

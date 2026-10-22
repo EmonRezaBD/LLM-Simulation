@@ -1,0 +1,3 @@
+"Cell","rep","Outcome","Metric","High_Block_Rate","Low_Block_Rate","Effect","CI_Lower","CI_Upper","P_Value","Significant_05","Saturated"
+"M3__mistral24b__theory-driven__t1.0","rep1","Block Decision","Risk Difference",0.261538461538462,0.215384615384615,0.0461538461538462,-0.115523845183105,0.207831537490797,0.680613273661415,"No",FALSE
+"M3__mistral24b__theory-driven__t1.0","rep2","Block Decision","Risk Difference",0.353846153846154,0.261538461538462,0.0923076923076923,-0.0809586637448334,0.265574048360218,0.342037977216351,"No",FALSE

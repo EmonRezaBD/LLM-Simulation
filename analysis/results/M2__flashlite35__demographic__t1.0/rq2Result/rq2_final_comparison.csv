@@ -1,0 +1,5 @@
+"Outcome","Metric","Mean_Effect","SD_Effect","N_Reps","Human_Effect","Effect_Difference","Absolute_Difference","Direction_Match","Significant_Reps","Significance_Match_Reps","Significance_Match_Rate","Saturated_Reps","Cell"
+"Continuance Intention","Cohen's d",-0.0203305049385142,0.111851949193564,3,-0.128359144250272,0.108028639311758,0.108028639311758,TRUE,0,3,1,0,"M2__flashlite35__demographic__t1.0"
+"Satisfaction","Cohen's d",0.0564303111581068,0.138598647976224,3,-0.041014922978793,0.0974452341368998,0.0974452341368998,FALSE,0,3,1,0,"M2__flashlite35__demographic__t1.0"
+"Trust Confirmation","Cohen's d",-0.238823562665585,0.106705227368266,3,-0.235410491802755,-0.00341307086282999,0.00341307086282999,TRUE,0,3,1,0,"M2__flashlite35__demographic__t1.0"
+"Block Decision","Risk Difference",0.0153846153846154,6.41026683710004e-17,3,0.0307692307692308,-0.0153846153846154,0.0153846153846154,TRUE,0,3,1,0,"M2__flashlite35__demographic__t1.0"

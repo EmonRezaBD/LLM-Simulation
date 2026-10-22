@@ -1,0 +1,7 @@
+"Cell","rep","Outcome","Metric","Effect","CI_Lower","CI_Upper","Significant_05"
+"A2__flash36__behavioral-short__t1.0__thoughts-replayed","rep1","Trust Confirmation","Cohen's d",-0.852664457101247,-1.21042110604229,-0.491847539972465,"Yes"
+"A2__flash36__behavioral-short__t1.0__thoughts-replayed","rep1","Satisfaction","Cohen's d",-0.141433633995394,-0.485394175003979,0.203077497990171,"No"
+"A2__flash36__behavioral-short__t1.0__thoughts-replayed","rep1","Continuance Intention","Cohen's d",-0.275043125758258,-0.619955471934769,0.0709328427991579,"No"
+"A2__flash36__behavioral-short__t1.0__thoughts-replayed","rep2","Trust Confirmation","Cohen's d",-0.578805271665286,-0.928741056219165,-0.226698279053746,"Yes"
+"A2__flash36__behavioral-short__t1.0__thoughts-replayed","rep2","Satisfaction","Cohen's d",-0.347058195898924,-0.692804634855577,2.32420822448659e-05,"No"
+"A2__flash36__behavioral-short__t1.0__thoughts-replayed","rep2","Continuance Intention","Cohen's d",-0.136609504228215,-0.480550204805321,0.207863113147105,"No"

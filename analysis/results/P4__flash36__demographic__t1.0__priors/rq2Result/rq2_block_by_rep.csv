@@ -1,0 +1,4 @@
+"Cell","rep","Outcome","Metric","High_Block_Rate","Low_Block_Rate","Effect","CI_Lower","CI_Upper","P_Value","Significant_05","Saturated"
+"P4__flash36__demographic__t1.0__priors","rep1","Block Decision","Risk Difference",1,1,0,NA,NA,1,"No",TRUE
+"P4__flash36__demographic__t1.0__priors","rep2","Block Decision","Risk Difference",1,1,0,NA,NA,1,"No",TRUE
+"P4__flash36__demographic__t1.0__priors","rep3","Block Decision","Risk Difference",1,1,0,NA,NA,1,"No",TRUE

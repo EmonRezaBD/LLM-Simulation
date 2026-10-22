@@ -1,0 +1,5 @@
+"Outcome","Metric","Mean_Effect","SD_Effect","N_Reps","Human_Effect","Effect_Difference","Absolute_Difference","Direction_Match","Significant_Reps","Significance_Match_Reps","Significance_Match_Rate","Saturated_Reps","Cell"
+"Continuance Intention","Cohen's d",-0.737651194183452,0.31217075507553,2,-0.128359144250272,-0.60929204993318,0.60929204993318,TRUE,2,0,0,0,"M3__deepseekv4__demographic__t1.0"
+"Satisfaction","Cohen's d",-0.982192196470621,0.281175886450184,2,-0.041014922978793,-0.941177273491828,0.941177273491828,TRUE,2,0,0,0,"M3__deepseekv4__demographic__t1.0"
+"Trust Confirmation","Cohen's d",-1.13239749955747,0.00865372286158775,2,-0.235410491802755,-0.896987007754712,0.896987007754712,TRUE,2,0,0,0,"M3__deepseekv4__demographic__t1.0"
+"Block Decision","Risk Difference",0.107692307692308,0.0217571317288168,2,0.0307692307692308,0.0769230769230769,0.0769230769230769,TRUE,0,2,1,0,"M3__deepseekv4__demographic__t1.0"

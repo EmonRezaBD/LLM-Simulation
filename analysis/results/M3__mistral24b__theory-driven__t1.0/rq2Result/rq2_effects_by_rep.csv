@@ -1,0 +1,7 @@
+"Cell","rep","Outcome","Metric","Effect","CI_Lower","CI_Upper","Significant_05"
+"M3__mistral24b__theory-driven__t1.0","rep1","Trust Confirmation","Cohen's d",-0.0564313693696374,-0.400191086757354,0.287548471826337,"No"
+"M3__mistral24b__theory-driven__t1.0","rep1","Satisfaction","Cohen's d",-0.0789177488190934,-0.422699925997058,0.265172173178079,"No"
+"M3__mistral24b__theory-driven__t1.0","rep1","Continuance Intention","Cohen's d",-0.0525687078424197,-0.396326756145673,0.291394451553985,"No"
+"M3__mistral24b__theory-driven__t1.0","rep2","Trust Confirmation","Cohen's d",0.0155840213233885,-0.328252105188895,0.359359337221545,"No"
+"M3__mistral24b__theory-driven__t1.0","rep2","Satisfaction","Cohen's d",-0.175272587724094,-0.519400735604052,0.169537016326086,"No"
+"M3__mistral24b__theory-driven__t1.0","rep2","Continuance Intention","Cohen's d",-0.0618439141089092,-0.405607023907933,0.282160419389479,"No"
