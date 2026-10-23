@@ -1,0 +1,4 @@
+"Cell","Rep","Converged","Perfect_Item_Correlation","CCC","Note"
+"M1__flash36__theory-driven__t1.0","rep1",FALSE,TRUE,NA,"SEM did not converge because multiple measurement items were perfectly correlated."
+"M1__flash36__theory-driven__t1.0","rep2",FALSE,TRUE,NA,"SEM did not converge; Satisfaction items were perfectly correlated."
+"M1__flash36__theory-driven__t1.0","rep3",FALSE,TRUE,NA,"SEM did not converge; Trust Confirmation and Satisfaction items contained perfect correlations."
