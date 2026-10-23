@@ -1,0 +1,27 @@
+"Cell","Rep","N","Converged","Proper_Solution","Zero_Variance","Block_Saturated","Perfect_Correlation","Perfect_Pairs","Heywood_Case","Missing_Focal_SE","Invalid_Focal_Beta","CCC","Reason","Warnings","Error"
+"P0__flash35__behavioral-short__t1.0__variance-block","rep1",130,TRUE,FALSE,FALSE,FALSE,FALSE,NA,TRUE,FALSE,FALSE,NA,"Negative residual variance (Heywood case)","lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -7.051293e-17) is smaller than zero. This may be a symptom that the model is not identified. | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"P0__flash35__behavioral-short__t1.0__variance-block","rep2",130,TRUE,FALSE,FALSE,FALSE,FALSE,NA,TRUE,FALSE,FALSE,NA,"Negative residual variance (Heywood case)","lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -1.214789e-17) is smaller than zero. This may be a symptom that the model is not identified. | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"P0__flash35__behavioral-short__t1.0__variance-block","rep3",130,TRUE,FALSE,FALSE,FALSE,TRUE,"TValue2 = TValue3; TIntention1 = TIntention3",TRUE,FALSE,FALSE,NA,"Perfectly correlated measurement items; Negative residual variance (Heywood case)","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue2 TValue3 TIntention1 TIntention3 | lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -1.280441e-16) is smaller than zero. This may be a symptom that the model is not identified. | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"P0__flash35__behavioral-short__t1.0__variance-block","rep4",130,TRUE,FALSE,FALSE,FALSE,FALSE,NA,TRUE,FALSE,FALSE,NA,"Negative residual variance (Heywood case)","lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but the solution seems to have run away: the estimated residual variance of TIntention3 is 
+   -3.923, while its observed variance is only 0.007633; the objective function may not have a minimum (an over-factored or otherwise unidentified 
+   model?); consider adding bounds (e.g., bounds = ""pos.var""). | lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -9.018349e-07) is smaller than zero. This may be a symptom that the model is not identified. | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"P0__flash35__behavioral-short__t1.0__variance-block","rep5",130,TRUE,FALSE,FALSE,FALSE,TRUE,"TIntention1 = TIntention3",FALSE,FALSE,FALSE,NA,"Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TIntention1 TIntention3 | lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -1.288051e-10) is smaller than zero. This may be a symptom that the model is not identified. | lavaan->lav_object_post_check():  
+   the covariance matrix of the residuals in the structural part of the model (psi) is not positive definite; use lavInspect(fit, ""est"")$psi to 
+   investigate.",NA

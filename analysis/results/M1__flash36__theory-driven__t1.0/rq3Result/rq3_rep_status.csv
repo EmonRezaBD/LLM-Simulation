@@ -1,4 +1,13 @@
-"Cell","Rep","Converged","Perfect_Item_Correlation","CCC","Note"
-"M1__flash36__theory-driven__t1.0","rep1",FALSE,TRUE,NA,"SEM did not converge because multiple measurement items were perfectly correlated."
-"M1__flash36__theory-driven__t1.0","rep2",FALSE,TRUE,NA,"SEM did not converge; Satisfaction items were perfectly correlated."
-"M1__flash36__theory-driven__t1.0","rep3",FALSE,TRUE,NA,"SEM did not converge; Trust Confirmation and Satisfaction items contained perfect correlations."
+"Cell","Rep","N","Converged","Proper_Solution","Zero_Variance","Block_Saturated","Perfect_Correlation","Perfect_Pairs","Heywood_Case","Missing_Focal_SE","Invalid_Focal_Beta","CCC","Reason","Warnings","Error"
+"M1__flash36__theory-driven__t1.0","rep1",130,FALSE,FALSE,FALSE,FALSE,TRUE,"TConfirmation3 = TConfirmation4; TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TConfirmation3 TConfirmation4 TValue1 TValue2 
+   TValue3 | lavaan->lav_step11_estoptim():  
+   the optimizer warns that a solution has NOT been found!",NA
+"M1__flash36__theory-driven__t1.0","rep2",130,FALSE,FALSE,FALSE,FALSE,TRUE,"TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue1 TValue2 TValue3 | lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but not all elements of the gradient are (near) zero; the optimizer may not have found a local 
+   solution use check.gradient = FALSE to skip this check.",NA
+"M1__flash36__theory-driven__t1.0","rep3",130,FALSE,FALSE,FALSE,FALSE,TRUE,"TConfirmation3 = TConfirmation4; TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TConfirmation3 TConfirmation4 TValue1 TValue2 
+   TValue3 | lavaan->lav_step11_estoptim():  
+   the optimizer warns that a solution has NOT been found!",NA

@@ -1,0 +1,8 @@
+"Cell","Rep","N","Converged","Proper_Solution","Zero_Variance","Block_Saturated","Perfect_Correlation","Perfect_Pairs","Heywood_Case","Missing_Focal_SE","Invalid_Focal_Beta","CCC","Reason","Warnings","Error"
+"A2__flash36__behavioral-short__t1.0__thoughts-replayed","rep1",130,FALSE,FALSE,TRUE,FALSE,TRUE,"TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   some variables have no values (only missings) or no variance"
+"A2__flash36__behavioral-short__t1.0__thoughts-replayed","rep2",130,TRUE,FALSE,FALSE,FALSE,TRUE,"TValue1 = TValue2; TIntention1 = TIntention3",TRUE,FALSE,FALSE,NA,"Perfectly correlated measurement items; Negative residual variance (Heywood case)","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue1 TValue2 TIntention1 TIntention3 | lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -8.814687e-11) is smaller than zero. This may be a symptom that the model is not identified. | NaNs produced | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA

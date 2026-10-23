@@ -1,0 +1,10 @@
+"Cell","Rep","N","Converged","Proper_Solution","Zero_Variance","Block_Saturated","Perfect_Correlation","Perfect_Pairs","Heywood_Case","Missing_Focal_SE","Invalid_Focal_Beta","CCC","Reason","Warnings","Error"
+"A4__flash36__behavioral-short__t0.7","rep1",130,FALSE,FALSE,FALSE,FALSE,TRUE,"TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3; TIntention1 = TIntention3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue1 TValue2 TValue3 TIntention1 TIntention3 | lavaan->lav_samp_step2():  
+   correlation between variables TConfirmation4 and TConfirmation3 is (nearly) 1.0 | lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but not all elements of the gradient are (near) zero; the optimizer may not have found a local 
+   solution use check.gradient = FALSE to skip this check.",NA
+"A4__flash36__behavioral-short__t0.7","rep2",130,FALSE,FALSE,FALSE,FALSE,TRUE,"TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3; TIntention1 = TIntention3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue1 TValue2 TValue3 TIntention1 TIntention3 | lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but not all elements of the gradient are (near) zero; the optimizer may not have found a local 
+   solution use check.gradient = FALSE to skip this check.",NA

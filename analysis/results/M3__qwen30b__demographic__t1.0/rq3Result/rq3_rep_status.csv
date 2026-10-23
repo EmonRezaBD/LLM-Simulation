@@ -1,0 +1,11 @@
+"Cell","Rep","N","Converged","Proper_Solution","Zero_Variance","Block_Saturated","Perfect_Correlation","Perfect_Pairs","Heywood_Case","Missing_Focal_SE","Invalid_Focal_Beta","CCC","Reason","Warnings","Error"
+"M3__qwen30b__demographic__t1.0","rep1",130,FALSE,FALSE,FALSE,FALSE,TRUE,"Expectation1 = Expectation2; TIntention1 = TIntention2; TIntention1 = TIntention3; TIntention2 = TIntention3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: Expectation1 Expectation2 TIntention1 
+   TIntention2 TIntention3 | lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but not all elements of the gradient are (near) zero; the optimizer may not have found a local 
+   solution use check.gradient = FALSE to skip this check.",NA
+"M3__qwen30b__demographic__t1.0","rep2",130,TRUE,FALSE,FALSE,FALSE,TRUE,"TIntention1 = TIntention2; TIntention1 = TIntention3; TIntention2 = TIntention3",TRUE,TRUE,FALSE,NA,"Perfectly correlated measurement items; Negative residual variance (Heywood case); Missing focal-path standard error","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TIntention1 TIntention2 TIntention3 | lavaan->lav_model_vcov():  
+   Could not compute standard errors! The information matrix could not be inverted. This may be a symptom that the model is not identified. | lavaan->lav_test_sb():  
+   could not invert information matrix needed for robust test statistic | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA

@@ -1,0 +1,5 @@
+"Cell","Rep","N","Converged","Proper_Solution","Zero_Variance","Block_Saturated","Perfect_Correlation","Perfect_Pairs","Heywood_Case","Missing_Focal_SE","Invalid_Focal_Beta","CCC","Reason","Warnings","Error"
+"A1__flash36__behavioral-short__t1.0__history-off","rep1",130,FALSE,FALSE,TRUE,FALSE,FALSE,NA,NA,NA,NA,NA,"Model did not converge; Zero-variance variable",NA,"lavaan->lav_data_full():  
+   some variables have no values (only missings) or no variance"
+"A1__flash36__behavioral-short__t1.0__history-off","rep2",130,FALSE,FALSE,TRUE,FALSE,FALSE,NA,NA,NA,NA,NA,"Model did not converge; Zero-variance variable",NA,"lavaan->lav_data_full():  
+   some variables have no values (only missings) or no variance"

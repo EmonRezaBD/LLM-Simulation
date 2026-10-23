@@ -1,0 +1,6 @@
+"Cell","Rep","N","Converged","Proper_Solution","Zero_Variance","Block_Saturated","Perfect_Correlation","Perfect_Pairs","Heywood_Case","Missing_Focal_SE","Invalid_Focal_Beta","CCC","Reason","Warnings","Error"
+"M3__deepseekv4__theory-driven__t1.0","rep1",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.641333938364608,"Valid SEM solution",NA,NA
+"M3__deepseekv4__theory-driven__t1.0","rep2",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.772936159226997,"Valid SEM solution","lavaan->lav_samp_step2():  
+   correlation between variables BlockDecision and TIntention1 is (nearly) 1.0 | lavaan->lav_object_post_check():  
+   the covariance matrix of the residuals in the structural part of the model (psi) is not positive definite; use lavInspect(fit, ""est"")$psi to 
+   investigate.",NA

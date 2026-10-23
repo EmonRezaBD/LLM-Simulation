@@ -1,0 +1,170 @@
+"Cell","Rep","N","Converged","Proper_Solution","Zero_Variance","Block_Saturated","Perfect_Correlation","Perfect_Pairs","Heywood_Case","Missing_Focal_SE","Invalid_Focal_Beta","CCC","Reason","Warnings","Error"
+"A1__flash36__behavioral-short__t1.0__history-off","rep1",130,FALSE,FALSE,TRUE,FALSE,FALSE,NA,NA,NA,NA,NA,"Model did not converge; Zero-variance variable",NA,"lavaan->lav_data_full():  
+   some variables have no values (only missings) or no variance"
+"A1__flash36__behavioral-short__t1.0__history-off","rep2",130,FALSE,FALSE,TRUE,FALSE,FALSE,NA,NA,NA,NA,NA,"Model did not converge; Zero-variance variable",NA,"lavaan->lav_data_full():  
+   some variables have no values (only missings) or no variance"
+"A2__flash36__behavioral-short__t1.0__thoughts-replayed","rep1",130,FALSE,FALSE,TRUE,FALSE,TRUE,"TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   some variables have no values (only missings) or no variance"
+"A2__flash36__behavioral-short__t1.0__thoughts-replayed","rep2",130,TRUE,FALSE,FALSE,FALSE,TRUE,"TValue1 = TValue2; TIntention1 = TIntention3",TRUE,FALSE,FALSE,NA,"Perfectly correlated measurement items; Negative residual variance (Heywood case)","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue1 TValue2 TIntention1 TIntention3 | lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -8.814687e-11) is smaller than zero. This may be a symptom that the model is not identified. | NaNs produced | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"A3__flash36__behavioral-short__t0.0","rep1",130,FALSE,FALSE,FALSE,FALSE,TRUE,"TValue2 = TValue3; TIntention1 = TIntention3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue2 TValue3 TIntention1 TIntention3 | lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but not all elements of the gradient are (near) zero; the optimizer may not have found a local 
+   solution use check.gradient = FALSE to skip this check.",NA
+"A3__flash36__behavioral-short__t0.0","rep2",130,TRUE,FALSE,FALSE,FALSE,TRUE,"TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3; TIntention1 = TIntention3",TRUE,FALSE,FALSE,NA,"Perfectly correlated measurement items; Negative residual variance (Heywood case)","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue1 TValue2 TValue3 TIntention1 TIntention3 | lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but the solution seems to have run away: the estimated residual variance of TIntention2 is 
+   -60.15, while its observed variance is only 0.1646; the objective function may not have a minimum (an over-factored or otherwise unidentified 
+   model?); consider adding bounds (e.g., bounds = ""pos.var""). | lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -4.090071e-03) is smaller than zero. This may be a symptom that the model is not identified. | lavaan->lav_test_sb():  
+   could not invert information matrix needed for robust test statistic | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"A4__flash36__behavioral-short__t0.7","rep1",130,FALSE,FALSE,FALSE,FALSE,TRUE,"TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3; TIntention1 = TIntention3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue1 TValue2 TValue3 TIntention1 TIntention3 | lavaan->lav_samp_step2():  
+   correlation between variables TConfirmation4 and TConfirmation3 is (nearly) 1.0 | lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but not all elements of the gradient are (near) zero; the optimizer may not have found a local 
+   solution use check.gradient = FALSE to skip this check.",NA
+"A4__flash36__behavioral-short__t0.7","rep2",130,FALSE,FALSE,FALSE,FALSE,TRUE,"TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3; TIntention1 = TIntention3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue1 TValue2 TValue3 TIntention1 TIntention3 | lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but not all elements of the gradient are (near) zero; the optimizer may not have found a local 
+   solution use check.gradient = FALSE to skip this check.",NA
+"M1__flash36__behavioral-short__t1.0","rep1",130,TRUE,FALSE,FALSE,FALSE,TRUE,"TValue2 = TValue3; TIntention1 = TIntention3",TRUE,FALSE,FALSE,NA,"Perfectly correlated measurement items; Negative residual variance (Heywood case)","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue2 TValue3 TIntention1 TIntention3 | lavaan->lav_samp_step2():  
+   correlation between variables Expectation2 and Expectation1 is (nearly) 1.0 | lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but the solution seems to have run away: the estimated residual variance of TValue1 is 
+   -0.5736, while its observed variance is only 0.07746; the objective function may not have a minimum (an over-factored or otherwise unidentified 
+   model?); consider adding bounds (e.g., bounds = ""pos.var""). | lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -7.110168e-15) is smaller than zero. This may be a symptom that the model is not identified. | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"M1__flash36__behavioral-short__t1.0","rep2",130,FALSE,FALSE,TRUE,FALSE,TRUE,"TValue2 = TValue3",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   some variables have no values (only missings) or no variance"
+"M1__flash36__behavioral-short__t1.0","rep3",130,FALSE,FALSE,FALSE,FALSE,TRUE,"TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue1 TValue2 TValue3 | lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but not all elements of the gradient are (near) zero; the optimizer may not have found a local 
+   solution use check.gradient = FALSE to skip this check.",NA
+"M1__flash36__demographic__t1.0","rep1",130,FALSE,FALSE,TRUE,TRUE,TRUE,"TValue1 = TValue2",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"M1__flash36__demographic__t1.0","rep2",130,FALSE,FALSE,TRUE,TRUE,TRUE,"TValue2 = TValue3",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"M1__flash36__demographic__t1.0","rep3",130,FALSE,FALSE,TRUE,TRUE,TRUE,"TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"M1__flash36__theory-driven__t1.0","rep1",130,FALSE,FALSE,FALSE,FALSE,TRUE,"TConfirmation3 = TConfirmation4; TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TConfirmation3 TConfirmation4 TValue1 TValue2 
+   TValue3 | lavaan->lav_step11_estoptim():  
+   the optimizer warns that a solution has NOT been found!",NA
+"M1__flash36__theory-driven__t1.0","rep2",130,FALSE,FALSE,FALSE,FALSE,TRUE,"TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue1 TValue2 TValue3 | lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but not all elements of the gradient are (near) zero; the optimizer may not have found a local 
+   solution use check.gradient = FALSE to skip this check.",NA
+"M1__flash36__theory-driven__t1.0","rep3",130,FALSE,FALSE,FALSE,FALSE,TRUE,"TConfirmation3 = TConfirmation4; TValue1 = TValue2; TValue1 = TValue3; TValue2 = TValue3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TConfirmation3 TConfirmation4 TValue1 TValue2 
+   TValue3 | lavaan->lav_step11_estoptim():  
+   the optimizer warns that a solution has NOT been found!",NA
+"M2__flashlite35__behavioral-short__t1.0","rep1",130,FALSE,FALSE,TRUE,TRUE,TRUE,"Expectation1 = Expectation2; TValue1 = TValue3",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"M2__flashlite35__behavioral-short__t1.0","rep2",130,FALSE,FALSE,TRUE,TRUE,TRUE,"TIntention1 = TIntention3",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"M2__flashlite35__behavioral-short__t1.0","rep3",130,FALSE,FALSE,TRUE,TRUE,TRUE,"Expectation1 = Expectation2; TIntention1 = TIntention3",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"M2__flashlite35__demographic__t1.0","rep1",130,TRUE,FALSE,FALSE,FALSE,TRUE,"Expectation1 = Expectation2",TRUE,FALSE,FALSE,NA,"Perfectly correlated measurement items; Negative residual variance (Heywood case)","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: Expectation1 Expectation2 | lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -2.044539e-15) is smaller than zero. This may be a symptom that the model is not identified. | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"M2__flashlite35__demographic__t1.0","rep2",130,TRUE,FALSE,FALSE,FALSE,TRUE,"Expectation1 = Expectation2",FALSE,FALSE,FALSE,NA,"Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: Expectation1 Expectation2 | lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -5.142792e-16) is smaller than zero. This may be a symptom that the model is not identified.",NA
+"M2__flashlite35__demographic__t1.0","rep3",130,TRUE,FALSE,FALSE,FALSE,FALSE,NA,TRUE,FALSE,FALSE,NA,"Negative residual variance (Heywood case)","lavaan->lav_samp_step2():  
+   correlation between variables Expectation2 and Expectation1 is (nearly) 1.0 | lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -2.485569e-16) is smaller than zero. This may be a symptom that the model is not identified. | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"M2__flashlite35__theory-driven__t1.0","rep1",130,FALSE,FALSE,FALSE,FALSE,TRUE,"TIntention1 = TIntention3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TIntention1 TIntention3 | lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but not all elements of the gradient are (near) zero; the optimizer may not have found a local 
+   solution use check.gradient = FALSE to skip this check.",NA
+"M2__flashlite35__theory-driven__t1.0","rep2",130,FALSE,FALSE,TRUE,TRUE,TRUE,"TIntention1 = TIntention3",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"M2__flashlite35__theory-driven__t1.0","rep3",130,FALSE,FALSE,FALSE,FALSE,TRUE,"TValue2 = TValue3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue2 TValue3 | lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but not all elements of the gradient are (near) zero; the optimizer may not have found a local 
+   solution use check.gradient = FALSE to skip this check.",NA
+"M3__deepseekv4__behavioral-short__t1.0","rep1",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.80021929194554,"Valid SEM solution",NA,NA
+"M3__deepseekv4__behavioral-short__t1.0","rep2",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.506058023931404,"Valid SEM solution","lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -5.213270e-18) is smaller than zero. This may be a symptom that the model is not identified.",NA
+"M3__deepseekv4__demographic__t1.0","rep1",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.92839792507101,"Valid SEM solution",NA,NA
+"M3__deepseekv4__demographic__t1.0","rep2",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.828742569904988,"Valid SEM solution",NA,NA
+"M3__deepseekv4__theory-driven__t1.0","rep1",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.641333938364608,"Valid SEM solution",NA,NA
+"M3__deepseekv4__theory-driven__t1.0","rep2",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.772936159226997,"Valid SEM solution","lavaan->lav_samp_step2():  
+   correlation between variables BlockDecision and TIntention1 is (nearly) 1.0 | lavaan->lav_object_post_check():  
+   the covariance matrix of the residuals in the structural part of the model (psi) is not positive definite; use lavInspect(fit, ""est"")$psi to 
+   investigate.",NA
+"M3__mistral24b__behavioral-short__t1.0","rep1",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.439246475841149,"Valid SEM solution",NA,NA
+"M3__mistral24b__behavioral-short__t1.0","rep2",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.778380675762581,"Valid SEM solution",NA,NA
+"M3__mistral24b__demographic__t1.0","rep1",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.894775684817722,"Valid SEM solution",NA,NA
+"M3__mistral24b__demographic__t1.0","rep2",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.858684320891075,"Valid SEM solution",NA,NA
+"M3__mistral24b__theory-driven__t1.0","rep1",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.856591246055794,"Valid SEM solution",NA,NA
+"M3__mistral24b__theory-driven__t1.0","rep2",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.873666588593035,"Valid SEM solution",NA,NA
+"M3__qwen30b__behavioral-short__t1.0","rep1",130,FALSE,FALSE,TRUE,TRUE,TRUE,"TIntention1 = TIntention2; TIntention1 = TIntention3; TIntention2 = TIntention3",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"M3__qwen30b__behavioral-short__t1.0","rep2",130,FALSE,FALSE,TRUE,TRUE,TRUE,"TIntention1 = TIntention2; TIntention1 = TIntention3; TIntention2 = TIntention3",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"M3__qwen30b__demographic__t1.0","rep1",130,FALSE,FALSE,FALSE,FALSE,TRUE,"Expectation1 = Expectation2; TIntention1 = TIntention2; TIntention1 = TIntention3; TIntention2 = TIntention3",NA,NA,NA,NA,"Model did not converge; Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: Expectation1 Expectation2 TIntention1 
+   TIntention2 TIntention3 | lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but not all elements of the gradient are (near) zero; the optimizer may not have found a local 
+   solution use check.gradient = FALSE to skip this check.",NA
+"M3__qwen30b__demographic__t1.0","rep2",130,TRUE,FALSE,FALSE,FALSE,TRUE,"TIntention1 = TIntention2; TIntention1 = TIntention3; TIntention2 = TIntention3",TRUE,TRUE,FALSE,NA,"Perfectly correlated measurement items; Negative residual variance (Heywood case); Missing focal-path standard error","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TIntention1 TIntention2 TIntention3 | lavaan->lav_model_vcov():  
+   Could not compute standard errors! The information matrix could not be inverted. This may be a symptom that the model is not identified. | lavaan->lav_test_sb():  
+   could not invert information matrix needed for robust test statistic | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"M3__qwen30b__theory-driven__t1.0","rep1",130,FALSE,FALSE,TRUE,TRUE,TRUE,"TValue1 = TValue2",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"M3__qwen30b__theory-driven__t1.0","rep2",130,FALSE,FALSE,TRUE,TRUE,TRUE,"TValue1 = TValue2; TIntention1 = TIntention2",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"P0__flash35__behavioral-short__t1.0__variance-block","rep1",130,TRUE,FALSE,FALSE,FALSE,FALSE,NA,TRUE,FALSE,FALSE,NA,"Negative residual variance (Heywood case)","lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -7.051293e-17) is smaller than zero. This may be a symptom that the model is not identified. | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"P0__flash35__behavioral-short__t1.0__variance-block","rep2",130,TRUE,FALSE,FALSE,FALSE,FALSE,NA,TRUE,FALSE,FALSE,NA,"Negative residual variance (Heywood case)","lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -1.214789e-17) is smaller than zero. This may be a symptom that the model is not identified. | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"P0__flash35__behavioral-short__t1.0__variance-block","rep3",130,TRUE,FALSE,FALSE,FALSE,TRUE,"TValue2 = TValue3; TIntention1 = TIntention3",TRUE,FALSE,FALSE,NA,"Perfectly correlated measurement items; Negative residual variance (Heywood case)","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TValue2 TValue3 TIntention1 TIntention3 | lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -1.280441e-16) is smaller than zero. This may be a symptom that the model is not identified. | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"P0__flash35__behavioral-short__t1.0__variance-block","rep4",130,TRUE,FALSE,FALSE,FALSE,FALSE,NA,TRUE,FALSE,FALSE,NA,"Negative residual variance (Heywood case)","lavaan->lav_step11_estoptim():  
+   the optimizer (NLMINB) claimed the model converged, but the solution seems to have run away: the estimated residual variance of TIntention3 is 
+   -3.923, while its observed variance is only 0.007633; the objective function may not have a minimum (an over-factored or otherwise unidentified 
+   model?); consider adding bounds (e.g., bounds = ""pos.var""). | lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -9.018349e-07) is smaller than zero. This may be a symptom that the model is not identified. | lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"P0__flash35__behavioral-short__t1.0__variance-block","rep5",130,TRUE,FALSE,FALSE,FALSE,TRUE,"TIntention1 = TIntention3",FALSE,FALSE,FALSE,NA,"Perfectly correlated measurement items","lavaan->lav_data_full():  
+   some observed variables are perfectly correlated; please check your data; variables involved are: TIntention1 TIntention3 | lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -1.288051e-10) is smaller than zero. This may be a symptom that the model is not identified. | lavaan->lav_object_post_check():  
+   the covariance matrix of the residuals in the structural part of the model (psi) is not positive definite; use lavInspect(fit, ""est"")$psi to 
+   investigate.",NA
+"P4__flash36__behavioral-short__t1.0__priors","rep1",130,TRUE,FALSE,FALSE,FALSE,FALSE,NA,TRUE,FALSE,FALSE,NA,"Negative residual variance (Heywood case)","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"P4__flash36__behavioral-short__t1.0__priors","rep2",130,TRUE,FALSE,FALSE,FALSE,FALSE,NA,TRUE,FALSE,FALSE,NA,"Negative residual variance (Heywood case)","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"P4__flash36__behavioral-short__t1.0__priors","rep3",130,TRUE,FALSE,FALSE,FALSE,FALSE,NA,TRUE,FALSE,FALSE,NA,"Negative residual variance (Heywood case)","lavaan->lav_object_post_check():  
+   some estimated ov variances are negative",NA
+"P4__flash36__demographic__t1.0__priors","rep1",130,FALSE,FALSE,TRUE,TRUE,FALSE,NA,NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"P4__flash36__demographic__t1.0__priors","rep2",130,FALSE,FALSE,TRUE,TRUE,FALSE,NA,NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"P4__flash36__demographic__t1.0__priors","rep3",130,FALSE,FALSE,TRUE,TRUE,FALSE,NA,NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"

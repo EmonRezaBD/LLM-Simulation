@@ -1,0 +1,7 @@
+"Cell","Rep","N","Converged","Proper_Solution","Zero_Variance","Block_Saturated","Perfect_Correlation","Perfect_Pairs","Heywood_Case","Missing_Focal_SE","Invalid_Focal_Beta","CCC","Reason","Warnings","Error"
+"P4__flash36__demographic__t1.0__priors","rep1",130,FALSE,FALSE,TRUE,TRUE,FALSE,NA,NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"P4__flash36__demographic__t1.0__priors","rep2",130,FALSE,FALSE,TRUE,TRUE,FALSE,NA,NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"P4__flash36__demographic__t1.0__priors","rep3",130,FALSE,FALSE,TRUE,TRUE,FALSE,NA,NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"

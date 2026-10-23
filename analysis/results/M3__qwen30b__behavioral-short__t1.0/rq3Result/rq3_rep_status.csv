@@ -1,0 +1,5 @@
+"Cell","Rep","N","Converged","Proper_Solution","Zero_Variance","Block_Saturated","Perfect_Correlation","Perfect_Pairs","Heywood_Case","Missing_Focal_SE","Invalid_Focal_Beta","CCC","Reason","Warnings","Error"
+"M3__qwen30b__behavioral-short__t1.0","rep1",130,FALSE,FALSE,TRUE,TRUE,TRUE,"TIntention1 = TIntention2; TIntention1 = TIntention3; TIntention2 = TIntention3",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"
+"M3__qwen30b__behavioral-short__t1.0","rep2",130,FALSE,FALSE,TRUE,TRUE,TRUE,"TIntention1 = TIntention2; TIntention1 = TIntention3; TIntention2 = TIntention3",NA,NA,NA,NA,"Model did not converge; Zero-variance variable; Block Decision saturated; Perfectly correlated measurement items",NA,"lavaan->lav_data_full():  
+   ordered variable(s) has/have only 1 level"

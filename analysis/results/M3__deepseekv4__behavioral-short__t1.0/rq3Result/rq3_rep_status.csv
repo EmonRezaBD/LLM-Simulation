@@ -1,0 +1,5 @@
+"Cell","Rep","N","Converged","Proper_Solution","Zero_Variance","Block_Saturated","Perfect_Correlation","Perfect_Pairs","Heywood_Case","Missing_Focal_SE","Invalid_Focal_Beta","CCC","Reason","Warnings","Error"
+"M3__deepseekv4__behavioral-short__t1.0","rep1",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.80021929194554,"Valid SEM solution",NA,NA
+"M3__deepseekv4__behavioral-short__t1.0","rep2",130,TRUE,TRUE,FALSE,FALSE,FALSE,NA,FALSE,FALSE,FALSE,0.506058023931404,"Valid SEM solution","lavaan->lav_model_vcov():  
+   The variance-covariance matrix of the estimated parameters (vcov) does not appear to be positive definite! The smallest eigenvalue (= 
+   -5.213270e-18) is smaller than zero. This may be a symptom that the model is not identified.",NA

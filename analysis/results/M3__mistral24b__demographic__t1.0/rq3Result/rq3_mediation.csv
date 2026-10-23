@@ -1,0 +1,5 @@
+"Effect","Estimate","SE","P_Value","Standardized_Effect","Significance","Cell","Rep"
+"indirect_TC_Sat_Cont",0.66232922681814,0.283831686092522,0.019620443126352,0.399971569792891,"*","M3__mistral24b__demographic__t1.0","rep1"
+"total_TC_Cont",0.530680595502046,0.239450749033387,0.0266749933075119,0.320470760230939,"*","M3__mistral24b__demographic__t1.0","rep1"
+"indirect_TC_Sat_Cont",0.383702883567001,0.117187003435668,0.00105932158674937,0.275805000986432,"**","M3__mistral24b__demographic__t1.0","rep2"
+"total_TC_Cont",0.174884740048466,0.157256612432968,0.266096082519081,0.125706863219746,"ns","M3__mistral24b__demographic__t1.0","rep2"
