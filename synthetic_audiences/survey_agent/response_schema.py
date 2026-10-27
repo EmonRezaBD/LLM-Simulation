@@ -2,7 +2,7 @@ import enum
 from abc import ABC, abstractmethod
 from typing import Generic, TypeVar
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, create_model
 
 T = TypeVar("T")
 
@@ -40,3 +40,95 @@ class BinaryResponse(_GenericResponseModel[BinaryResponseType]):
     def answer_as_str(self) -> str:
         """Return YES or NO for use in question text."""
         return BinaryResponseType(self.response).name
+
+
+"""
+My current changes are below this comment.
+"""
+
+
+# Seven-point scale Likert Scale Enum
+class LikertScaleResponseType(enum.Enum):
+    """Allowed answers on the reference's seven-point agreement scale."""
+
+    STRONGLY_DISAGREE = 1
+    DISAGREE = 2
+    SOMEWHAT_DISAGREE = 3
+    NEITHER_AGREE_NOR_DISAGREE = 4
+    SOMEWHAT_AGREE = 5
+    AGREE = 6
+    STRONGLY_AGREE = 7
+
+
+class LikertScaleResponse(_GenericResponseModel[LikertScaleResponseType]):
+    """A survey answer using the reference's seven-point encoding."""
+
+    def answer_as_str(self) -> str:
+        """Return the agreement label for use in question text."""
+        return LikertScaleResponseType(self.response).name
+
+
+# Checks the scale settings, then creates a Pydantic response-model class
+def create_rating_response(
+    *,
+    minimum: int,
+    maximum: int,
+    labels: dict[int, str] | None = None,
+) -> type[_GenericResponseModel[int]]:
+    """Create an integer rating model with bounds and optional labels."""
+
+    if type(minimum) is not int or type(maximum) is not int:
+        raise ValueError("Scale bounds must be integers.")
+
+    if minimum >= maximum:
+        raise ValueError("Minimum must be less than maximum.")
+
+    # Copy the labels so later edits to the caller's dictionary
+    # cannot change this model's behaviour.
+    scale_labels = dict(labels) if labels is not None else None
+
+    if scale_labels is not None:
+        expected_count = maximum - minimum + 1
+
+        if len(scale_labels) != expected_count or any(
+            type(value) is not int or not minimum <= value <= maximum
+            for value in scale_labels
+        ):
+            raise ValueError("Labels must cover every integer in the scale.")
+
+        if any(
+            not isinstance(label, str) or not label.strip()
+            for label in scale_labels.values()
+        ):
+            raise ValueError("Each label must be a non-empty string.")
+
+    description = f"Choose a whole number from {minimum} to {maximum}, inclusive."
+
+    if scale_labels is not None:
+        meanings = "; ".join(
+            f"{value}: {scale_labels[value]}" for value in range(minimum, maximum + 1)
+        )
+        description = f"{description} Labels: {meanings}."
+
+    class RatingResponse(_GenericResponseModel[int]):
+        """An answer using the configured integer scale."""
+
+        def answer_as_str(self) -> str:
+            """Return the configured label, or the number as text."""
+            if scale_labels is not None:
+                return scale_labels[self.response]
+            return str(self.response)
+
+    return create_model(
+        "ConfiguredRatingResponse",
+        __base__=RatingResponse,
+        response=(
+            int,
+            Field(
+                strict=True,
+                ge=minimum,
+                le=maximum,
+                description=description,
+            ),
+        ),
+    )
