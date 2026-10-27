@@ -384,12 +384,13 @@ deepseek_diagram <- make_structural_diagram(
 deepseek_diagram
 
 # --------------------------------------------------
-# Step 8: Export diagrams as high-resolution PNGs
+# Step 8: Export each diagram as SVG and vector PDF
 # --------------------------------------------------
 
 library(DiagrammeRsvg)
 library(rsvg)
-library(magick)
+library(grImport2)
+library(grid)
 
 dir.create(
   "figures/RQ3",
@@ -397,90 +398,106 @@ dir.create(
   showWarnings = FALSE
 )
 
-
 # Helper function:
-# converts a DiagrammeR graph into a high-resolution PNG.
+# save DiagrammeR graph as SVG text file.
 
-save_diagram <- function(graph, filename) {
+save_diagram_svg <- function(graph, filename) {
   
   svg_text <- export_svg(graph)
   
-  rsvg_png(
-    charToRaw(svg_text),
-    file = filename,
-    width = 1800
+  writeLines(
+    text = svg_text,
+    con = filename
   )
 }
 
-
-save_diagram(
+# Save SVG files.
+save_diagram_svg(
   human_diagram,
-  "figures/RQ3/human_structural_model.png"
+  "figures/RQ3/human_structural_model.svg"
 )
 
-save_diagram(
+save_diagram_svg(
   mistral_diagram,
-  "figures/RQ3/mistral_demographic_structural_model.png"
+  "figures/RQ3/mistral_demographic_structural_model.svg"
 )
 
-save_diagram(
+save_diagram_svg(
   deepseek_diagram,
-  "figures/RQ3/deepseek_demographic_structural_model.png"
+  "figures/RQ3/deepseek_demographic_structural_model.svg"
 )
+
+# Also save each one as an individual vector PDF.
+rsvg_pdf(
+  "figures/RQ3/human_structural_model.svg",
+  "figures/RQ3/human_structural_model.pdf"
+)
+
+rsvg_pdf(
+  "figures/RQ3/mistral_demographic_structural_model.svg",
+  "figures/RQ3/mistral_demographic_structural_model.pdf"
+)
+
+rsvg_pdf(
+  "figures/RQ3/deepseek_demographic_structural_model.svg",
+  "figures/RQ3/deepseek_demographic_structural_model.pdf"
+)
+
 
 # --------------------------------------------------
-# Step 9: Combine into one three-panel figure
+# Step 9: Combine the three SVG diagrams into one
+# vector PDF (stacked vertically)
 # --------------------------------------------------
 
-human_img <- image_read(
-  "figures/RQ3/human_structural_model.png"
+# Read the SVG files as vector pictures.
+human_pic <- readPicture(
+  "figures/RQ3/human_structural_model.svg"
 )
 
-mistral_img <- image_read(
-  "figures/RQ3/mistral_demographic_structural_model.png"
+mistral_pic <- readPicture(
+  "figures/RQ3/mistral_demographic_structural_model.svg"
 )
 
-deepseek_img <- image_read(
-  "figures/RQ3/deepseek_demographic_structural_model.png"
+deepseek_pic <- readPicture(
+  "figures/RQ3/deepseek_demographic_structural_model.svg"
 )
 
+# Helper function:
+# draw one panel inside a viewport.
 
-# Make all panels the same size.
+draw_panel <- function(pic, y_center) {
+  
+  pushViewport(
+    viewport(
+      x = 0.5,
+      y = y_center,
+      width = 0.98,
+      height = 0.30
+    )
+  )
+  
+  grid.picture(pic)
+  
+  popViewport()
+}
 
-human_img <- image_resize(human_img, "1600x")
-mistral_img <- image_resize(mistral_img, "1600x")
-deepseek_img <- image_resize(deepseek_img, "1600x")
-
-
-# Place panels horizontally.
-
-# Stack the three models vertically so that
-# coefficients remain readable in the paper.
-
-final_rq3_figure <- image_append(
-  c(
-    human_img,
-    mistral_img,
-    deepseek_img
-  ),
-  stack = TRUE
+# Create one combined vector PDF.
+pdf(
+  file = "figures/RQ3/RQ3_structural_fidelity_comparison.pdf",
+  width = 14,
+  height = 16,
+  useDingbats = FALSE
 )
 
-image_write(
-  final_rq3_figure,
-  path = "figures/RQ3/RQ3_structural_fidelity_comparison.png"
-)
+grid.newpage()
 
-final_rq3_figure
+# Top panel
+draw_panel(human_pic, 0.84)
 
-# Save publication-quality figure.
+# Middle panel
+draw_panel(mistral_pic, 0.50)
 
-image_write(
-  final_rq3_figure,
-  path = "figures/RQ3/RQ3_structural_fidelity_comparison.png"
-)
+# Bottom panel
+draw_panel(deepseek_pic, 0.16)
 
-
-
-
-
+dev.off()

@@ -1037,3 +1037,248 @@ rq2_reporting_table <- rq2_main_readable %>%
   )
 
 rq2_reporting_table
+
+# --------------------------------------------------
+# RQ2 mathematical validation
+# --------------------------------------------------
+
+rq2_check <- read.csv(
+  "results/RQ2_master_comparison.csv",
+  check.names = FALSE
+)
+
+dim(rq2_check)
+
+names(rq2_check)
+
+# --------------------------------------------------
+# Step 1: Check RQ2 mathematical consistency
+# --------------------------------------------------
+
+tolerance <- 1e-10
+
+
+# 1. Effect difference should equal:
+#    Mean Effect - Human Effect
+
+rq2_check$Difference_Error <- abs(
+  rq2_check$Effect_Difference -
+    (
+      rq2_check$Mean_Effect -
+        rq2_check$Human_Effect
+    )
+)
+
+sum(
+  rq2_check$Difference_Error > tolerance,
+  na.rm = TRUE
+)
+
+
+# 2. Absolute difference should equal:
+#    abs(Effect Difference)
+
+rq2_check$Absolute_Error <- abs(
+  rq2_check$Absolute_Difference -
+    abs(rq2_check$Effect_Difference)
+)
+
+sum(
+  rq2_check$Absolute_Error > tolerance,
+  na.rm = TRUE
+)
+
+
+# 3. Standard deviation cannot be negative
+
+sum(
+  rq2_check$SD_Effect < 0,
+  na.rm = TRUE
+)
+
+
+# 4. Significant reps cannot exceed total reps
+
+sum(
+  rq2_check$Significant_Reps >
+    rq2_check$N_Reps,
+  na.rm = TRUE
+)
+
+
+# 5. Significance-match reps cannot exceed total reps
+
+sum(
+  rq2_check$Significance_Match_Reps >
+    rq2_check$N_Reps,
+  na.rm = TRUE
+)
+
+
+# 6. Significance match rate should equal:
+#    Significance_Match_Reps / N_Reps
+
+rq2_check$Significance_Rate_Error <- abs(
+  rq2_check$Significance_Match_Rate -
+    (
+      rq2_check$Significance_Match_Reps /
+        rq2_check$N_Reps
+    )
+)
+
+sum(
+  rq2_check$Significance_Rate_Error > tolerance,
+  na.rm = TRUE
+)
+
+
+# 7. Risk Difference must remain between -1 and +1
+
+sum(
+  rq2_check$Metric == "Risk Difference" &
+    abs(rq2_check$Mean_Effect) > 1,
+  na.rm = TRUE
+)
+
+# Show tiny scientific-notation values.
+# These are usually normal floating-point artifacts.
+
+rq2_check[
+  abs(rq2_check$Effect_Difference) < 1e-12 &
+    rq2_check$Effect_Difference != 0,
+  c(
+    "Cell",
+    "Outcome",
+    "Mean_Effect",
+    "Human_Effect",
+    "Effect_Difference"
+  )
+]
+
+# --------------------------------------------------
+# Step 2: Verify Direction_Match
+# --------------------------------------------------
+
+rq2_check$Expected_Direction_Match <-
+  sign(rq2_check$Mean_Effect) ==
+  sign(rq2_check$Human_Effect)
+
+sum(
+  rq2_check$Direction_Match !=
+    rq2_check$Expected_Direction_Match,
+  na.rm = TRUE
+)
+
+# --------------------------------------------------
+# Step 3: Verify fixed human benchmark
+# --------------------------------------------------
+
+rq2_check %>%
+  group_by(
+    Outcome,
+    Metric
+  ) %>%
+  summarise(
+    Human_Values =
+      paste(
+        unique(Human_Effect),
+        collapse = ", "
+      ),
+    N_Unique =
+      n_distinct(Human_Effect),
+    .groups = "drop"
+  )
+
+rq2_check %>%
+  count(
+    Outcome,
+    Metric
+  )
+
+rq2_check %>%
+  count(
+    Outcome,
+    Metric
+  )
+# Saturated reps cannot exceed total reps.
+
+sum(
+  rq2_check$Saturated_Reps >
+    rq2_check$N_Reps,
+  na.rm = TRUE
+)
+
+
+rq2_check$Expected_Significance_Match <-
+  rq2_check$N_Reps -
+  rq2_check$Significant_Reps
+sum(
+  rq2_check$Significance_Match_Reps !=
+    rq2_check$Expected_Significance_Match,
+  na.rm = TRUE
+)
+
+range(
+  rq2_check$Significance_Match_Rate,
+  na.rm = TRUE
+)
+
+# Saturation should not appear for continuous outcomes.
+
+rq2_check %>%
+  filter(
+    Outcome != "Block Decision",
+    Saturated_Reps > 0
+  ) %>%
+  select(
+    Cell,
+    Outcome,
+    Saturated_Reps
+  )
+
+rq2_check %>%
+  filter(
+    Outcome == "Block Decision",
+    Saturated_Reps > 0
+  ) %>%
+  select(
+    Cell,
+    N_Reps,
+    Mean_Effect,
+    SD_Effect,
+    Significant_Reps,
+    Significance_Match_Reps,
+    Saturated_Reps
+  )
+
+
+# Significance-match arithmetic
+
+rq2_check$Expected_Significance_Match <-
+  rq2_check$N_Reps -
+  rq2_check$Significant_Reps
+
+sum(
+  rq2_check$Significance_Match_Reps !=
+    rq2_check$Expected_Significance_Match,
+  na.rm = TRUE
+)
+
+
+# Match rates must be between 0 and 1
+
+range(
+  rq2_check$Significance_Match_Rate,
+  na.rm = TRUE
+)
+
+
+# Saturation should appear only for Block Decision
+
+rq2_check %>%
+  filter(
+    Outcome != "Block Decision",
+    Saturated_Reps > 0
+  )
+
+

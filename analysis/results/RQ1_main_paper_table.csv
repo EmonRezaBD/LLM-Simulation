@@ -1,0 +1,16 @@
+"Model","Grounding","Reps","Mean_W1","SD_W1","Block_Rate_Diff","SD_Block_Rate_Diff","Mean_MAE","SD_MAE","Exact_Agreement","SD_Exact_Agreement"
+"Gemini 3.6 Flash","Demographic",3,0.71,0.021,0.431,0,1.021,0.02,0.569,0
+"Gemini 3.6 Flash","Behavioral",3,0.719,0.013,0.2,0.023,0.933,0.015,0.497,0.031
+"Gemini 3.6 Flash","Theory-Driven",3,0.737,0.02,0.274,0.016,1.066,0.015,0.536,0.004
+"Gemini 3.5 Flash-Lite","Demographic",3,0.739,0.006,0.418,0.009,0.897,0.014,0.562,0
+"Gemini 3.5 Flash-Lite","Behavioral",3,0.887,0.006,0.569,0,1.034,0.014,0.431,0
+"Gemini 3.5 Flash-Lite","Theory-Driven",3,0.779,0.002,0.564,0.004,0.998,0.011,0.436,0.004
+"DeepSeek V4","Demographic",2,0.609,0.042,0.315,0.054,1.108,0.05,0.546,0.011
+"DeepSeek V4","Behavioral",2,0.655,0.059,0.465,0.005,1.108,0.013,0.442,0.005
+"DeepSeek V4","Theory-Driven",2,0.834,0.008,0.546,0.022,1.211,0.001,0.423,0.022
+"Mistral 24B","Demographic",2,0.81,0.049,0.358,0.005,1.308,0.051,0.558,0.016
+"Mistral 24B","Behavioral",2,1.052,0.062,0.238,0.011,1.405,0.043,0.477,0
+"Mistral 24B","Theory-Driven",2,1.206,0.064,0.296,0.049,1.56,0.043,0.45,0.027
+"Qwen 30B","Demographic",2,1.053,0.019,0.088,0.027,1.366,0.035,0.488,0.049
+"Qwen 30B","Behavioral",2,1.824,0.03,0.569,0,1.984,0.002,0.431,0
+"Qwen 30B","Theory-Driven",2,1.481,0.016,0.569,0,1.641,0.012,0.431,0
