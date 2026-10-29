@@ -6,6 +6,7 @@ from synthetic_audiences.survey_agent.response_schema import (
     FreeFormTextResponse,
     LikertScaleResponse,
     LikertScaleResponseType,
+    create_categorical_response,
     create_rating_response,
 )
 
@@ -221,4 +222,138 @@ def test_configured_rating_schema_describes_rules() -> None:
     assert response_schema["maximum"] == 2
     assert "1: Low" in response_schema["description"]
     assert "2: High" in response_schema["description"]
+    assert "response" in schema["required"]
+
+
+# Single Question - fix this
+@pytest.mark.parametrize(
+    "choice",
+    ["Smart TV", "Smart Speaker", "Smart Camera"],
+)
+def test_categorical_response_accepts_allowed_choices(choice: str) -> None:
+    response_model = create_categorical_response(
+        choices=["Smart TV", "Smart Speaker", "Smart Camera"],
+    )
+
+    answer = response_model.model_validate({"response": choice})
+
+    assert type(answer.response) is str
+    assert answer.response == choice
+    assert answer.answer_as_str() == choice
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "Smart Fridge",
+        "smart tv",
+        "SMART TV",
+        " Smart TV ",
+        "",
+        None,
+        1,
+        ["Smart TV", "Smart Speaker"],
+    ],
+)
+def test_categorical_response_rejects_invalid_answers(value: object) -> None:
+    response_model = create_categorical_response(
+        choices=["Smart TV", "Smart Speaker"],
+    )
+
+    with pytest.raises(ValidationError):
+        response_model.model_validate({"response": value})
+
+
+def test_categorical_response_requires_an_answer() -> None:
+    response_model = create_categorical_response(
+        choices=["Smart TV", "Smart Speaker"],
+    )
+
+    with pytest.raises(ValidationError):
+        response_model.model_validate({})
+
+
+@pytest.mark.parametrize(
+    "choices",
+    [
+        [],
+        [""],
+        ["   "],
+        ["Smart TV", "Smart TV"],
+    ],
+)
+def test_categorical_response_rejects_invalid_choices(
+    choices: list[str],
+) -> None:
+    with pytest.raises(ValueError):
+        create_categorical_response(choices=choices)
+
+
+def test_categorical_response_preserves_case_distinct_choices() -> None:
+    response_model = create_categorical_response(
+        choices=["Yes", "YES"],
+    )
+
+    assert response_model(response="Yes").response == "Yes"
+    assert response_model(response="YES").response == "YES"
+
+    with pytest.raises(ValidationError):
+        response_model(response="yes")
+
+
+def test_categorical_response_choices_are_independent_of_input_list() -> None:
+    choices = ["Smart TV", "Smart Speaker"]
+    response_model = create_categorical_response(choices=choices)
+
+    choices.append("Smart Camera")
+
+    with pytest.raises(ValidationError):
+        response_model(response="Smart Camera")
+
+
+def test_categorical_response_models_have_independent_choices() -> None:
+    device_model = create_categorical_response(
+        choices=["Smart TV", "Smart Speaker"],
+    )
+    colour_model = create_categorical_response(
+        choices=["Red", "Blue"],
+    )
+
+    assert device_model(response="Smart TV").response == "Smart TV"
+    assert colour_model(response="Red").response == "Red"
+
+    with pytest.raises(ValidationError):
+        device_model(response="Red")
+
+    with pytest.raises(ValidationError):
+        colour_model(response="Smart TV")
+
+
+def test_categorical_response_roundtrips_json() -> None:
+    response_model = create_categorical_response(
+        choices=["Smart TV", "Smart Speaker"],
+    )
+    answer = response_model(response="Smart TV")
+
+    restored = response_model.model_validate_json(answer.model_dump_json())
+
+    assert restored == answer
+    assert restored.model_dump(mode="json") == {"response": "Smart TV"}
+
+
+def test_categorical_response_schema_lists_allowed_choices() -> None:
+    response_model = create_categorical_response(
+        choices=["Smart TV", "Smart Speaker"],
+    )
+
+    schema = response_model.model_json_schema()
+    response_schema = schema["properties"]["response"]
+    reference = response_schema["$ref"]
+
+    assert reference.startswith("#/$defs/")
+    enum_name = reference.rsplit("/", 1)[-1]
+    choice_schema = schema["$defs"][enum_name]
+
+    assert choice_schema["type"] == "string"
+    assert choice_schema["enum"] == ["Smart TV", "Smart Speaker"]
     assert "response" in schema["required"]

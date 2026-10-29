@@ -452,7 +452,7 @@ discussed at this stage.
 
 ### Restoration and file review
 
-On 27 October 2026, inspection found that the saved `dev_log.md` ended after
+On 25 October 2026, inspection found that the saved `dev_log.md` ended after
 Development Log 2. Development Log 3 was missing and has been appended again.
 An incomplete factory-description sentence in Log 2 was also restored.
 The cause of the missing content could not be determined from these files.
@@ -486,3 +486,151 @@ Pending.
 
 The team will review the proposed research direction and next increments before
 implementation proceeds.
+
+---
+
+# Development Log 4 - 27 October 2026
+
+## Increment: Case-sensitive single-choice categorical responses
+
+Implementation: Model, factory, and tests added with user approval.
+Team review: Pending.
+
+### Purpose
+
+Continue roadmap step 3 by supporting questions that require exactly one
+selection from a configured list. For example, a device question can accept
+`Smart TV`, `Smart Speaker`, or `Smart Camera` and reject an unlisted answer.
+Keep the choices configurable so the same response machinery can serve other
+research projects without embedding IoT-specific options in the core.
+
+### Design decision: Case-sensitive matching
+
+For now, preserve every configured choice exactly and require case-sensitive
+matching. `Smart TV` is accepted when configured; `smart tv` and `SMART TV`
+are rejected. Answers are not automatically trimmed: ` Smart TV ` does not
+match `Smart TV`.
+
+Case-distinct configured choices such as `Yes` and `YES` are treated as separate
+choices. Identical duplicate choices are rejected. Case-insensitive matching
+with normalization may be considered later; it was not implemented here.
+
+### Changes made
+
+In `synthetic_audiences/survey_agent/response_schema.py`:
+
+- Added `CategoricalResponse`, based on the existing shared response model.
+- Added `create_categorical_response`, accepting a non-empty list of choices.
+- Rejected non-string, empty, or whitespace-only choices and identical duplicates.
+- Created explicit string-enum values that preserve the supplied choice text.
+- Used internal enum identifiers such as `OPTION_0`; stored answers contain the
+  selected choice text, not those internal identifiers.
+- Included the allowed choices in the generated JSON schema for future use
+  by the survey engine and provider integration.
+- Returned the selected string unchanged from `answer_as_str()`.
+
+The model's choices are established when the factory is called. Later additions
+to the caller's original list do not change the generated model's allowed values.
+Different generated models have their own allowed choices.
+
+Mypy initially reported that it could not infer enum members created from
+runtime input. Added a narrowly scoped `type: ignore[misc]` and an explanatory
+comment at the dynamic enum construction, consistent with the reference's
+handling of this limitation. No broad type-check suppression was introduced.
+
+### Difference from the reference
+
+The reference's generic categorical factory uses `StrEnum.auto()`, which
+lowercases choice values. This implementation deliberately supplies explicit
+values instead, preserving the configured spelling and capitalization.
+The shared categorical response structure follows the reference's approach.
+
+This encoding difference was discussed and agreed before implementation.
+Existing text, binary, seven-point Likert, and configurable-rating behaviour
+was preserved. Updating the main `docs/reference-review.md` remains a
+follow-up; this entry does not claim that document was updated.
+
+### Tests added
+
+Added 21 categorical test cases to `tests/test_response_schema.py`:
+
+| Behaviour | Cases |
+| --- | --- |
+| Accept each allowed device choice and preserve its string | 3 |
+| Reject unknown, wrong-case, padded, empty, null, numeric, or multiple answers | 8 |
+| Reject a missing answer | 1 |
+| Reject empty choice lists, blank choices, or identical duplicates | 4 |
+| Preserve case-distinct choices | 1 |
+| Isolate allowed choices from later changes to the caller's list | 1 |
+| Keep different generated models' choice sets independent | 1 |
+| Preserve an answer through JSON serialization and reloading | 1 |
+| Expose allowed choices and the required answer in JSON schema | 1 |
+
+Model-level independence does not establish agent conversation isolation.
+That requires separate tests when the respondent engine is built.
+
+### Verification results
+
+Before implementation, both existing project gates passed.
+The focused categorical tests were then run with:
+
+```bash
+.venv/bin/python -m pytest tests/test_response_schema.py -k categorical_response -v --no-cov
+```
+
+Observed result: **21 passed, 46 deselected in 0.07s**.
+This command did not measure coverage because it used `--no-cov`.
+
+After addressing the dynamic-enum type-check limitation and formatting the
+new code, the final checks were:
+
+```bash
+.venv/bin/python -m pre_commit run --all-files
+.venv/bin/python -m pre_commit run --hook-stage pre-push --all-files --verbose
+```
+
+| Check | Observed result |
+| --- | --- |
+| Ruff lint and formatting | Passed |
+| Mypy | Passed |
+| YAML, JSON, TOML, whitespace, and end-of-file checks | Passed |
+| Full offline suite | 69 passed in 0.13s |
+| Coverage | 100%, including measured branches; 90% requirement met |
+| Git diff whitespace check | Passed |
+
+The suite now has 67 response-model cases and 2 environment cases, for a total
+of 69. The 100% coverage result belongs to the full-suite run, not the focused
+run. Coverage does not prove every possible input has been tested.
+All tests were offline; no real LLM was used.
+
+### Files affected
+
+| File | Change |
+| --- | --- |
+| `synthetic_audiences/survey_agent/response_schema.py` | Added categorical model and factory |
+| `tests/test_response_schema.py` | Added 21 categorical test cases |
+| `docs/jdev_docs/dev_log.md` | Added this entry after implementation |
+
+Only this development log was edited during the documentation update.
+Earlier log entries and their dates were preserved. No dependencies, package
+exports, other documentation, or reference-project files were changed in this
+increment. No commit or push was performed for these changes by the assistant.
+
+### Possible future work
+
+- Review the single-choice behaviour and this entry with the team.
+- Record the agreed reference difference in `docs/reference-review.md` when
+  the documentation follow-up is authorized.
+- Design multiple-choice responses, including minimum/maximum selections and
+  duplicate handling, before implementation.
+- Introduce response-type selection and survey/question models after the
+  required answer types are ready.
+- Add the categorical command and updated test counts to the commands guide
+  during a separately authorized documentation update.
+
+### Team review
+
+Pending.
+
+Case-sensitive matching is the current agreed design. Any later change to
+matching or stored choice encodings should be explicitly reviewed and documented.

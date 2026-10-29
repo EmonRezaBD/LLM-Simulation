@@ -132,3 +132,49 @@ def create_rating_response(
             ),
         ),
     )
+
+
+U = TypeVar("U", bound=enum.StrEnum)
+
+
+class CategoricalResponse(_GenericResponseModel[U]):
+    """A survey answer containing one allowed choice."""
+
+    def answer_as_str(self) -> str:
+        """Return the selected choice exactly as stored."""
+        return str(self.response)
+
+
+# Single
+def create_categorical_response(
+    *,
+    choices: list[str],
+) -> type[CategoricalResponse[enum.StrEnum]]:
+    """Create a case-sensitive response model for one selected choice."""
+
+    if not isinstance(choices, list) or not choices:
+        raise ValueError("Choices must be a non-empty list.")
+
+    if any(not isinstance(choice, str) or not choice.strip() for choice in choices):
+        raise ValueError("Each choice must be a non-empty string.")
+
+    if len(set(choices)) != len(choices):
+        raise ValueError("Choices must not contain duplicates.")
+
+    # Mypy cannot infer enum members supplied dynamically at runtime.
+    choice_enum = enum.StrEnum(  # type: ignore[misc]
+        "Choices",
+        {f"OPTION_{index}": choice for index, choice in enumerate(choices)},
+    )
+
+    return create_model(
+        "ConfiguredCategoricalResponse",
+        __base__=CategoricalResponse[enum.StrEnum],
+        response=(
+            choice_enum,
+            Field(
+                ...,
+                description="Select exactly one of the allowed choices.",
+            ),
+        ),
+    )
