@@ -6,7 +6,7 @@
 library(dplyr)
 library(ggplot2)
 library(tidyr)
-
+library(patchwork)
 
 # --------------------------------------------------
 # Step 1: Define the 22 RQ1 cells
@@ -568,121 +568,38 @@ rq1_heatmap <- rq1_main %>%
 
 
 # --------------------------------------------------
-# Step 10: Create visualization-only
-#          relative performance score
+# Step 10: Prepare raw values for heatmaps
 # --------------------------------------------------
-
-# IMPORTANT:
-#
-# This 0-1 score is used ONLY to determine
-# heatmap color.
-#
-# It is NOT a new RQ1 metric and should not
-# be interpreted as absolute fidelity.
-#
-# Within each metric:
-#
-# 1 = best-performing configuration
-# 0 = worst-performing configuration
-
 
 rq1_heatmap <- rq1_heatmap %>%
   
-  group_by(
-    Metric
-  ) %>%
-  
   mutate(
     
-    # Min-max normalization separately
-    # within each metric.
-    
-    Normalized_Value =
-      (Value - min(Value)) /
-      (max(Value) - min(Value)),
-    
-    
-    # Lower is better for:
-    # - W1
-    # - Block-rate difference
-    # - MAE
-    #
-    # Higher is better for:
-    # - Exact agreement
-    
-    Fidelity_Score = case_when(
+    Metric_Label = recode(
+      Metric,
       
-      Metric == "Exact_Agreement" ~
-        Normalized_Value,
+      Mean_W1 =
+        "Mean W1 ↓",
       
-      TRUE ~
-        1 - Normalized_Value
+      Block_Rate_Difference =
+        "Block-rate difference ↓",
+      
+      Mean_MAE =
+        "Mean MAE ↓",
+      
+      Exact_Agreement =
+        "Exact agreement ↑"
     ),
     
     
-    # Actual raw metric value that will
-    # be printed inside each heatmap cell.
+    # Print the original metric value
+    # inside each heatmap cell.
     
     Value_Label =
       sprintf(
         "%.3f",
         Value
       )
-  ) %>%
-  
-  ungroup()
-
-
-# --------------------------------------------------
-# Step 11: Create readable heatmap labels
-# --------------------------------------------------
-
-rq1_heatmap <- rq1_heatmap %>%
-  
-  mutate(
-    
-    Metric = recode(
-      Metric,
-      
-      Mean_W1 =
-        "Mean W1",
-      
-      Block_Rate_Difference =
-        "Block-rate difference",
-      
-      Mean_MAE =
-        "Mean MAE",
-      
-      Exact_Agreement =
-        "Exact agreement"
-    ),
-    
-    
-    # Separate population-level and
-    # individual-level fidelity.
-    
-    Fidelity_Level = case_when(
-      
-      Metric %in% c(
-        "Mean W1",
-        "Block-rate difference"
-      ) ~
-        "Population-level fidelity",
-      
-      TRUE ~
-        "Individual-level fidelity"
-    ),
-    
-    
-    # Use white text on darker cells
-    # and black text on lighter cells
-    # for readability.
-    
-    Text_Color = ifelse(
-      Fidelity_Score >= 0.60,
-      "white",
-      "black"
-    )
   )
 
 
@@ -694,168 +611,386 @@ rq1_heatmap$Cell_Label <- factor(
 )
 
 
-# Verify heatmap data.
+# Verify data.
 
 dim(rq1_heatmap)
 
-table(
-  rq1_heatmap$Fidelity_Level,
-  rq1_heatmap$Metric
+range(
+  rq1_heatmap$Value,
+  na.rm = TRUE
+)
+
+
+# --------------------------------------------------
+# Step 11: Create separate metric datasets
+# --------------------------------------------------
+
+heatmap_w1 <- rq1_heatmap %>%
+  filter(
+    Metric == "Mean_W1"
+  )
+
+
+heatmap_block <- rq1_heatmap %>%
+  filter(
+    Metric == "Block_Rate_Difference"
+  )
+
+
+heatmap_mae <- rq1_heatmap %>%
+  filter(
+    Metric == "Mean_MAE"
+  )
+
+
+heatmap_exact <- rq1_heatmap %>%
+  filter(
+    Metric == "Exact_Agreement"
+  )
+
+
+# Check observed ranges.
+
+range(
+  heatmap_w1$Value,
+  na.rm = TRUE
 )
 
 range(
-  rq1_heatmap$Fidelity_Score
+  heatmap_block$Value,
+  na.rm = TRUE
+)
+
+range(
+  heatmap_mae$Value,
+  na.rm = TRUE
+)
+
+range(
+  heatmap_exact$Value,
+  na.rm = TRUE
 )
 
 
-# Expected:
-# 60 rows = 15 cells x 4 metrics
+# Expected approximate ranges:
 #
-# Fidelity score range:
-# 0 to 1
+# W1:
+# 0.609 to 1.824
+#
+# Block-rate difference:
+# 0.088 to 0.569
+#
+# MAE:
+# 0.897 to 1.984
+#
+# Exact agreement:
+# 0.423 to 0.569
 
 
 # --------------------------------------------------
-# Step 12: Set heatmap metric and facet order
+# Step 12: Common heatmap theme
 # --------------------------------------------------
 
-rq1_heatmap$Metric <- factor(
-  rq1_heatmap$Metric,
-  levels = c(
-    "Mean W1",
-    "Block-rate difference",
-    "Mean MAE",
-    "Exact agreement"
-  )
-)
-
-
-rq1_heatmap$Fidelity_Level <- factor(
-  rq1_heatmap$Fidelity_Level,
-  levels = c(
-    "Population-level fidelity",
-    "Individual-level fidelity"
-  )
-)
-
-
-# --------------------------------------------------
-# Step 13: Create RQ1 fidelity heatmap
-# --------------------------------------------------
-
-rq1_heatmap_figure <- ggplot(
-  rq1_heatmap,
-  aes(
-    x = Metric,
-    y = Cell_Label,
-    fill = Fidelity_Score
-  )
+heatmap_theme <- theme_minimal(
+  base_size = 11
 ) +
-  
-  # One tile for each model-grounding
-  # configuration x metric.
-  
-  geom_tile(
-    color = "white",
-    linewidth = 0.5
-  ) +
-  
-  
-  # Print the actual RQ1 metric value,
-  # not the normalized visualization score.
-  
-  geom_text(
-    aes(
-      label = Value_Label,
-      color = Text_Color
-    ),
-    size = 3.5
-  ) +
-  
-  scale_color_identity() +
-  
-  
-  # Two conceptual sections:
-  # population-level and individual-level.
-  
-  facet_grid(
-    . ~ Fidelity_Level,
-    scales = "free_x",
-    space = "free_x"
-  ) +
-  
-  
-  # Higher relative performance is darker.
-  #
-  # 1.00 = best among the 15 configurations
-  #        for that specific metric.
-  #
-  # 0.00 = worst among the 15 configurations
-  #        for that specific metric.
-  
-  scale_fill_gradient(
-    low = "grey95",
-    high = "#08306B",
-    limits = c(0, 1),
-    name = "Relative performance\n(within metric)"
-  ) +
-  
-  
-  labs(
-    x = NULL,
-    y = NULL
-  ) +
-  
-  
-  theme_minimal(
-    base_size = 12
-  ) +
   
   theme(
     
     panel.grid =
       element_blank(),
     
-    strip.text =
-      element_text(
-        face = "bold",
-        size = 12
-      ),
+    axis.title =
+      element_blank(),
     
     axis.text.x =
-      element_text(
-        size = 10
-      ),
+      element_blank(),
+    
+    axis.ticks.x =
+      element_blank(),
     
     axis.text.y =
       element_text(
-        size = 9
+        size = 8.5
+      ),
+    
+    plot.title =
+      element_text(
+        face = "bold",
+        size = 10,
+        hjust = 0.5
       ),
     
     legend.title =
       element_text(
-        size = 9
+        size = 8
       ),
     
     legend.text =
       element_text(
-        size = 8
+        size = 7
       ),
     
-    plot.margin =
-      margin(
-        10,
-        15,
-        10,
-        10
-      )
+    legend.position =
+      "bottom"
   )
 
 
-# Display figure.
+# --------------------------------------------------
+# Step 13A: Population-level Mean W1
+# --------------------------------------------------
+
+p_w1 <- ggplot(
+  heatmap_w1,
+  aes(
+    x = 1,
+    y = Cell_Label,
+    fill = Value
+  )
+) +
+  
+  geom_tile(
+    color = "white",
+    linewidth = 0.5
+  ) +
+  
+  geom_text(
+    aes(
+      label = Value_Label
+    ),
+    size = 3.3
+  ) +
+  
+  # Lower W1 is better.
+  # Darker cells indicate better observed values.
+  #
+  # The color scale uses the observed
+  # raw W1 range, not a normalized score.
+  
+  scale_fill_gradient(
+    low = "#08306B",
+    high = "grey95",
+    limits = range(
+      heatmap_w1$Value,
+      na.rm = TRUE
+    ),
+    name = "Mean W1"
+  ) +
+  
+  labs(
+    title = "Population\nMean W1 ↓"
+  ) +
+  
+  heatmap_theme
+
+
+# --------------------------------------------------
+# Step 13B: Population-level Block-rate difference
+# --------------------------------------------------
+
+p_block <- ggplot(
+  heatmap_block,
+  aes(
+    x = 1,
+    y = Cell_Label,
+    fill = Value
+  )
+) +
+  
+  geom_tile(
+    color = "white",
+    linewidth = 0.5
+  ) +
+  
+  geom_text(
+    aes(
+      label = Value_Label
+    ),
+    size = 3.3
+  ) +
+  
+  # Lower block-rate difference is better.
+  #
+  # The color scale uses the observed
+  # raw block-rate-difference range.
+  
+  scale_fill_gradient(
+    low = "#08306B",
+    high = "grey95",
+    limits = range(
+      heatmap_block$Value,
+      na.rm = TRUE
+    ),
+    name = "Block-rate\ndifference"
+  ) +
+  
+  labs(
+    title = "Population\nBlock-rate difference ↓"
+  ) +
+  
+  heatmap_theme +
+  
+  theme(
+    axis.text.y =
+      element_blank()
+  )
+
+
+# --------------------------------------------------
+# Step 13C: Individual-level Mean MAE
+# --------------------------------------------------
+
+p_mae <- ggplot(
+  heatmap_mae,
+  aes(
+    x = 1,
+    y = Cell_Label,
+    fill = Value
+  )
+) +
+  
+  geom_tile(
+    color = "white",
+    linewidth = 0.5
+  ) +
+  
+  geom_text(
+    aes(
+      label = Value_Label
+    ),
+    size = 3.3
+  ) +
+  
+  # Lower MAE is better.
+  #
+  # The color scale uses the observed
+  # raw MAE range.
+  
+  scale_fill_gradient(
+    low = "#08306B",
+    high = "grey95",
+    limits = range(
+      heatmap_mae$Value,
+      na.rm = TRUE
+    ),
+    name = "Mean MAE"
+  ) +
+  
+  labs(
+    title = "Individual\nMean MAE ↓"
+  ) +
+  
+  heatmap_theme +
+  
+  theme(
+  axis.text.y =
+   element_blank()
+  )
+# theme(
+#   axis.text.y = element_text(size = 8.5) #for 2 coumn
+# )
+
+
+# --------------------------------------------------
+# Step 13D: Individual-level Exact Agreement
+# --------------------------------------------------
+
+p_exact <- ggplot(
+  heatmap_exact,
+  aes(
+    x = 1,
+    y = Cell_Label,
+    fill = Value
+  )
+) +
+  
+  geom_tile(
+    color = "white",
+    linewidth = 0.5
+  ) +
+  
+  geom_text(
+    aes(
+      label = Value_Label
+    ),
+    size = 3.3
+  ) +
+  
+  # Higher exact agreement is better.
+  #
+  # Therefore the color direction is reversed:
+  # low agreement = light
+  # high agreement = dark.
+  
+  scale_fill_gradient(
+    low = "grey95",
+    high = "#08306B",
+    limits = range(
+      heatmap_exact$Value,
+      na.rm = TRUE
+    ),
+    name = "Exact\nagreement"
+  ) +
+  
+  labs(
+    title = "Individual\nExact agreement ↑"
+  ) +
+  
+  heatmap_theme +
+  
+  theme(
+    axis.text.y =
+      element_blank()
+  )
+
+
+
+
+
+# --------------------------------------------------
+# Step 13E: Combine the four heatmaps: One Column
+# --------------------------------------------------
+
+rq1_heatmap_figure <-
+
+  p_w1 +
+  p_block +
+  p_mae +
+  p_exact +
+
+  plot_layout(
+    nrow = 1,
+    widths = c(
+      0.50,
+      0.50,
+      0.50,
+      0.50
+    )
+  )
+
+
+# Display final figure.
 
 rq1_heatmap_figure
 
+
+# --------------------------------------------------
+# Step 13E: Combine the four heatmaps
+#          for CHI single-column layout
+# --------------------------------------------------
+
+# rq1_heatmap_figure <-
+#   
+#   (p_w1 + p_block) /
+#   (p_mae + p_exact) +
+#   
+#   plot_layout(
+#     widths = c(1, 1),
+#     heights = c(1, 1)
+#   )
+# 
+# 
+# rq1_heatmap_figure
 
 # --------------------------------------------------
 # Step 14: Save RQ1 heatmap figure
@@ -877,8 +1012,11 @@ ggsave(
   plot =
     rq1_heatmap_figure,
   
-  width = 13,
+  width = 13, #single column
   height = 8,
+  
+  # width = 3.35, #double column
+  # height = 5.2,
   
   dpi = 300
 )
@@ -894,7 +1032,12 @@ ggsave(
     rq1_heatmap_figure,
   
   width = 13,
-  height = 8
+  height = 8,
+  
+  # width = 3.35,
+  # height = 5.2,
+  device = cairo_pdf
+  
 )
 
 

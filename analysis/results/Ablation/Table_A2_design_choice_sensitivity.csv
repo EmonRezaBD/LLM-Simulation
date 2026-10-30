@@ -1,0 +1,7 @@
+"Design_Factor","Setting","Mean_W1","Mean_MAE","Block_Rate_Difference","Exact_Agreement","Mean_Absolute_d_Error","Block_Effect_Error","Significance_Match_Percent"
+"Conversation history","History off",0.77,0.949,0.058,0.535,0.168,0.1,87.5
+"Conversation history","Answer-only history",0.719,0.933,0.2,0.497,0.17,0.021,91.7
+"Conversation history","Thought replay",0.975,1.131,0.212,0.527,0.254,0.023,75
+"Temperature","T = 0.0",0.71,0.933,0.208,0.477,0.174,0.062,62.5
+"Temperature","T = 0.7",0.715,0.94,0.169,0.531,0.186,0.062,75
+"Temperature","T = 1.0",0.719,0.933,0.2,0.497,0.17,0.021,91.7

@@ -360,7 +360,7 @@ facet_wrap(
 ) +
   
   labs(
-    x = "Experimental effect (HighAd - LowAd)",
+    x = NULL,
     y = NULL
   ) +
   
@@ -416,11 +416,18 @@ rq2_main_figure
 # Step 9b: Save main RQ2 figure as vector PDF
 # --------------------------------------------------
 
+# --------------------------------------------------
+# Step 9b: Save main RQ2 figure
+# --------------------------------------------------
+
 dir.create(
   "figures/RQ2",
   recursive = TRUE,
   showWarnings = FALSE
 )
+
+
+# Vector PDF.
 
 ggsave(
   filename =
@@ -430,12 +437,39 @@ ggsave(
     rq2_main_figure,
   
   width = 13,
-  height = 8
+  height = 8,
+  
+  device = cairo_pdf
 )
+
+
+# High-resolution PNG.
+
+ggsave(
+  filename =
+    "figures/RQ2/RQ2_experimental_fidelity_main.png",
+  
+  plot =
+    rq2_main_figure,
+  
+  width = 13,
+  height = 8,
+  
+  dpi = 300
+)
+
+
+# Confirm both files were saved.
 
 file.exists(
   "figures/RQ2/RQ2_experimental_fidelity_main.pdf"
 )
+
+file.exists(
+  "figures/RQ2/RQ2_experimental_fidelity_main.png"
+)
+
+
 
 # --------------------------------------------------
 # Step 10: Create main-paper RQ2 summary table
