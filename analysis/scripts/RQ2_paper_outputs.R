@@ -345,8 +345,9 @@ geom_errorbar(
     ),
     inherit.aes = FALSE,
     shape = 1,
+    color = "red",
     size = 4,
-    stroke = 0.8
+    stroke = 1.0
   ) +
   
   # -----------------------------------------------

@@ -732,25 +732,38 @@ prior_plot_data <- prior_figure_map %>%
 
 # --------------------------------------------------
 # Step 14: Create Figure A1
+# Grouped bar chart
 # --------------------------------------------------
 
 figure_A1 <- ggplot(
   prior_plot_data,
   aes(
-    x = Prior_Status,
+    x = Grounding,
     y = Value,
-    group = Grounding,
-    linetype = Grounding,
-    shape = Grounding
+    fill = Prior_Status
   )
 ) +
   
-  geom_line(
-    linewidth = 0.7
+  geom_col(
+    position = position_dodge(width = 0.75),
+    width = 0.65
   ) +
   
-  geom_point(
-    size = 2.8
+  # Show exact value above each bar
+  geom_text(
+    aes(
+      label = sprintf("%.3f", Value)
+    ),
+    position = position_dodge(width = 0.75),
+    vjust = -0.4,
+    size = 3.5
+  ) +
+  
+  scale_fill_manual(
+    values = c(
+      "Without priors" = "#B0C4DE",
+      "With priors" = "#708DAA"
+    )
   ) +
   
   facet_wrap(
@@ -762,8 +775,7 @@ figure_A1 <- ggplot(
   labs(
     x = NULL,
     y = "Error relative to human data",
-    linetype = "Grounding",
-    shape = "Grounding"
+    fill = NULL
   ) +
   
   theme_minimal(
@@ -782,12 +794,15 @@ figure_A1 <- ggplot(
     
     axis.text.x =
       element_text(
-        angle = 20,
-        hjust = 1
+        face = "bold"
       ),
     
     legend.position =
       "bottom"
+  ) +
+  
+  coord_cartesian(
+    clip = "off"
   )
 
 
@@ -802,7 +817,7 @@ ggsave(
   filename =
     "figures/Ablation/Figure_A1_participant_priors.png",
   plot = figure_A1,
-  width = 10,
+  width = 11,
   height = 4,
   dpi = 300
 )
@@ -812,10 +827,9 @@ ggsave(
   filename =
     "figures/Ablation/Figure_A1_participant_priors.pdf",
   plot = figure_A1,
-  width = 10,
+  width = 11,
   height = 4
 )
-
 
 # --------------------------------------------------
 # Step 16: Verify outputs

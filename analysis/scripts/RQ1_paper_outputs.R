@@ -623,68 +623,63 @@ range(
 
 # --------------------------------------------------
 # Step 11: Create separate metric datasets
+#          and readable text colors
 # --------------------------------------------------
 
 heatmap_w1 <- rq1_heatmap %>%
   filter(
     Metric == "Mean_W1"
+  ) %>%
+  mutate(
+    Darkness =
+      1 - (Value - min(Value)) /
+      (max(Value) - min(Value)),
+    
+    Text_Color =
+      ifelse(Darkness >= 0.50, "white", "black")
   )
 
 
 heatmap_block <- rq1_heatmap %>%
   filter(
     Metric == "Block_Rate_Difference"
+  ) %>%
+  mutate(
+    Darkness =
+      1 - (Value - min(Value)) /
+      (max(Value) - min(Value)),
+    
+    Text_Color =
+      ifelse(Darkness >= 0.50, "white", "black")
   )
 
 
 heatmap_mae <- rq1_heatmap %>%
   filter(
     Metric == "Mean_MAE"
+  ) %>%
+  mutate(
+    Darkness =
+      1 - (Value - min(Value)) /
+      (max(Value) - min(Value)),
+    
+    Text_Color =
+      ifelse(Darkness >= 0.50, "white", "black")
   )
 
 
 heatmap_exact <- rq1_heatmap %>%
   filter(
     Metric == "Exact_Agreement"
+  ) %>%
+  mutate(
+    Darkness =
+      (Value - min(Value)) /
+      (max(Value) - min(Value)),
+    
+    Text_Color =
+      ifelse(Darkness >= 0.50, "white", "black")
   )
-
-
-# Check observed ranges.
-
-range(
-  heatmap_w1$Value,
-  na.rm = TRUE
-)
-
-range(
-  heatmap_block$Value,
-  na.rm = TRUE
-)
-
-range(
-  heatmap_mae$Value,
-  na.rm = TRUE
-)
-
-range(
-  heatmap_exact$Value,
-  na.rm = TRUE
-)
-
-
-# Expected approximate ranges:
-#
-# W1:
-# 0.609 to 1.824
-#
-# Block-rate difference:
-# 0.088 to 0.569
-#
-# MAE:
-# 0.897 to 1.984
-#
-# Exact agreement:
-# 0.423 to 0.569
 
 
 # --------------------------------------------------
@@ -756,11 +751,13 @@ p_w1 <- ggplot(
   
   geom_text(
     aes(
-      label = Value_Label
+      label = Value_Label,
+      color = Text_Color
     ),
     size = 3.3
   ) +
   
+  scale_color_identity() +
   # Lower W1 is better.
   # Darker cells indicate better observed values.
   #
@@ -804,10 +801,13 @@ p_block <- ggplot(
   
   geom_text(
     aes(
-      label = Value_Label
+      label = Value_Label,
+      color = Text_Color
     ),
     size = 3.3
   ) +
+  
+  scale_color_identity() +
   
   # Lower block-rate difference is better.
   #
@@ -856,10 +856,13 @@ p_mae <- ggplot(
   
   geom_text(
     aes(
-      label = Value_Label
+      label = Value_Label,
+      color = Text_Color
     ),
     size = 3.3
   ) +
+  
+  scale_color_identity() +
   
   # Lower MAE is better.
   #
@@ -911,10 +914,13 @@ p_exact <- ggplot(
   
   geom_text(
     aes(
-      label = Value_Label
+      label = Value_Label,
+      color = Text_Color
     ),
     size = 3.3
   ) +
+  
+  scale_color_identity() +
   
   # Higher exact agreement is better.
   #
