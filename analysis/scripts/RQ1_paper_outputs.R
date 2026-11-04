@@ -771,7 +771,11 @@ p_w1 <- ggplot(
       heatmap_w1$Value,
       na.rm = TRUE
     ),
-    name = "Mean W1"
+    name = "Mean W1",
+    guide = guide_colourbar(
+      title.position = "bottom",
+      title.hjust = 0.5
+    )
   ) +
   
   labs(
@@ -821,7 +825,11 @@ p_block <- ggplot(
       heatmap_block$Value,
       na.rm = TRUE
     ),
-    name = "Block-rate\ndifference"
+    name = "Block-rate\ndifference",
+    guide = guide_colourbar(
+      title.position = "bottom",
+      title.hjust = 0.5
+    )
   ) +
   
   labs(
@@ -876,7 +884,12 @@ p_mae <- ggplot(
       heatmap_mae$Value,
       na.rm = TRUE
     ),
-    name = "Mean MAE"
+    name = "Mean MAE",
+    guide = guide_colourbar(
+      title.position = "bottom",
+      title.hjust = 0.5
+    )
+    
   ) +
   
   labs(
@@ -935,7 +948,11 @@ p_exact <- ggplot(
       heatmap_exact$Value,
       na.rm = TRUE
     ),
-    name = "Exact\nagreement"
+    name = "Exact\nagreement",
+    guide = guide_colourbar(
+      title.position = "bottom",
+      title.hjust = 0.5
+    )
   ) +
   
   labs(
