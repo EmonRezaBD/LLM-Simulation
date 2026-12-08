@@ -1,14 +1,20 @@
 # Testing and running the current code
 
-Updated: 25 October 2026. Commands target macOS/Linux and Python 3.11.
+Updated: 8 December 2026. Commands target macOS/Linux and Python 3.11.
 
-This guide covers the current LLM-Simulation implementation. There is no survey
-agent, live-provider workflow, or simulation CLI in this rebuild yet. The current
-code validates answers; it does not simulate a research panel.
+This guide covers the current LLM-Simulation implementation. The current code
+validates answers, loads JSON questionnaires, and runs them sequentially with a
+caller-supplied respondent. An offline preset-answer example is below. There is
+no live-provider integration or simulation CLI yet.
 See [the research roadmap](research_roadmap.md) for planned capabilities and
 [the development log](dev_log.md) for historical results.
 
 ## 1. Open the correct project and interpreter
+
+
+codex resume 01a15969-6079-78e0-b420-0c7a7a8552bc
+
+rseume codex chat
 
 From the parent `HCI-Cultural-Agent` folder:
 
@@ -275,3 +281,146 @@ offline; future provider tests require explicit opt-in.
 When recording results, include the exact command, whether coverage was enabled,
 selected/deselected counts, observed result, and unresolved failures. Never replace
 historical output with an expected result from newer code.
+
+## 11. Load and validate a JSON survey — no LLM
+
+Added 8 December 2026. Run these commands from `LLM-Simulation/`.
+The [example questionnaire](example_survey.json) demonstrates the file format;
+it is a loading example, not a validated research instrument. It does not
+implement branching or skip questions for people who answer No.
+
+Run only the survey structure and JSON-loading tests:
+
+```bash
+.venv/bin/python -m pytest tests/test_survey_schema.py -v --no-cov
+```
+
+Load the example and print each question's ID and answer type:
+
+```bash
+.venv/bin/python - <<'PY'
+from synthetic_audiences.survey_agent import Survey
+
+survey = Survey.from_json_path("docs/jdev_docs/example_survey.json")
+print(f"Loaded {len(survey.root)} questions")
+for question in survey.root:
+    print(question.question_id, question.response_type.value)
+PY
+```
+
+Expected output:
+
+```text
+Loaded 3 questions
+q1 binary
+q2 likert
+q3 categorical
+```
+
+The file must contain a nonempty JSON array. Each question requires
+`question_id`, `question`, and `response_type`. IDs must be unique within the
+survey; IDs and question text must be nonblank strings. Their spelling and
+whitespace are preserved, and IDs are compared exactly, including case.
+Keep ID spelling consistent. Unknown question fields are rejected.
+
+`response_type_kwargs` defaults to `{}`. Settings are checked on loading:
+
+| Response type | Settings |
+| --- | --- |
+| `free_form`, `binary`, `likert` | None; omit settings or use `{}` |
+| `rating` | `minimum`, `maximum`, optional complete `labels` mapping |
+| `categorical` | `choices` |
+| `multi_categorical` | `choices`, optional `min_selections` and `max_selections` |
+
+All identifiers and choices remain case-sensitive. Existing response encodings
+and rules apply. Unknown settings are rejected, and numeric settings must be
+numbers of the required type, not strings or booleans.
+
+JSON rating-label keys must use canonical integer spelling, such as
+`"labels": {"0": "Low", "1": "High"}` for a 0–1 scale. JSON loading converts
+those keys to integers. Keys like `"01"`, `"+1"`, `"-0"`, and `"1.0"` are
+rejected. Python `Survey.model_validate(...)` still requires integer label keys;
+use `model_validate_json(...)` for JSON text, or `from_json_path(...)` for a file.
+
+`question.get_response_schema()` returns the existing answer model for that
+question. Loading the questionnaire does not generate answers or call an LLM.
+Invalid JSON or survey configuration raises Pydantic `ValidationError`;
+missing files raise `FileNotFoundError`. Validation applies at construction or
+loading, not subsequent assignment or edits to nested lists/dictionaries.
+Create/load a new validated survey when changing its configuration.
+
+After focused testing, run the full suite with `.venv/bin/python -m pytest -q`
+to measure package coverage and enforce the normal 90% gate.
+
+## 12. Practice running a survey with preset answers — no LLM
+
+Added 8 December 2026. Run from `LLM-Simulation/` using the project interpreter.
+
+Focused runner tests (including separate respondent state):
+
+```bash
+.venv/bin/python -m pytest tests/test_survey_runner.py -v --no-cov
+```
+
+Run the example questionnaire with manually specified answers:
+
+```bash
+.venv/bin/python - <<'PY'
+from synthetic_audiences.survey_agent import Survey, run_survey
+
+survey = Survey.from_json_path("docs/jdev_docs/example_survey.json")
+preset_answers = {"q1": 1, "q2": 6, "q3": "Smart speaker"}
+
+def practice_respondent(question):
+    return {"response": preset_answers[question.question_id]}
+
+result = run_survey(survey, practice_respondent, respondent_id="participant-a")
+print(result.model_dump_json(indent=2))
+PY
+```
+
+Expected output:
+
+```json
+{
+  "respondent_id": "participant-a",
+  "answers": {
+    "q1": 1,
+    "q2": 6,
+    "q3": "Smart speaker"
+  }
+}
+```
+
+This command prints results; it does not save a file or generate AI answers.
+Change the preset Likert answer to `9` to try the failure path. The runner raises
+`SurveyRunError` identifying `participant-a` and `q2`, with the original
+validation error chained underneath. It does not ask `q3` after that failure.
+
+The respondent is a callable that receives one `SurveyQuestion` copy at a time
+and returns an answer payload such as `{"response": 1}`. The runner validates
+the payload using the question's existing response schema, then stores its
+encoded value under the question ID. Numeric encodings remain numeric, and
+multiple selections remain ordered lists. Results can be serialized with
+`model_dump_json()`; reloading `SurveyResult` alone validates its structure, not
+each answer against a questionnaire.
+
+Each call returns its own result. Use a fresh stateful respondent instance for
+each participant/run, with a unique respondent ID for your study. IDs are
+required nonblank strings but are not tracked globally. The runner provides no
+previous answers, other respondents' data, or conversation history. Its tests
+exercise separate instances, including interleaved runs; they do not prove
+independence or realism of future live-model agents. Reusing a shared stateful
+callable can share that callable's state, which the runner cannot control.
+
+The runner revalidates a survey snapshot before asking anything and passes
+separate question copies to the respondent. Invalid survey configuration or an
+invalid respondent ID raises `ValidationError` before respondent calls. A call
+or answer-validation failure raises `SurveyRunError` and stops immediately:
+no retries, partial-result return, persistence, or checkpoint/resume are provided.
+Respondent side effects cannot be rolled back. Result objects remain mutable.
+
+The fake in `tests/fakes.py` adapts the reference's sequential canned JSON
+responses. Its queue and question record belong to each instance, and it raises
+an error when answers run out instead of cycling. It is a test helper, not an
+installed provider adapter. Normal tests remain offline with sockets disabled.

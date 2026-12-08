@@ -634,3 +634,426 @@ Pending.
 
 Case-sensitive matching is the current agreed design. Any later change to
 matching or stored choice encodings should be explicitly reviewed and documented.
+
+
+---
+
+# Development Log 5 - 9 November 2026
+
+## Increment: Multiple-choice responses and built-in response-type selection
+
+Implementation: Both additions completed with user approval.
+Team review: Pending.
+
+This combined entry covers the multiple-choice models and the selector that
+connects all six response types. It retains the requested 9 November heading;
+the selector work was originally recorded on 17 November 2026. The verification
+results below remain separate so the progression from 112 to 155 passing tests
+is clear.
+
+## Part 1: Multiple-choice responses with selection limits
+
+### Purpose
+
+Support questions that allow several selections, such as devices owned, while
+keeping choice configuration reusable across studies. Adapt the reference's
+multiple-choice response structure and readable-answer format.
+
+### Changes made
+
+- Added `MultiCategoricalResponse` and `create_multi_categorical_response` in
+  `synthetic_audiences/survey_agent/response_schema.py`.
+- Extracted the existing choice validation and explicit enum creation into a
+  shared private helper. Single-choice behaviour remains unchanged.
+- Added 43 offline cases in `tests/test_multi_categorical_response.py`.
+- Recorded intentional reference differences in `docs/reference-review.md`.
+
+### Design decisions
+
+- Preserve case-sensitive matching and exact configured choice text.
+- Store a list in submitted order; reject unknown and duplicate selections.
+- Require a list rather than accepting a string, tuple, or set as the collection.
+- Default `min_selections` to 1 and `max_selections` to the choice count.
+- Allow an explicit empty list when `min_selections=0`; the answer field is
+  still required. Empty lists render as an empty string.
+- Require actual integer limits with `0 <= min <= max <= number of choices`.
+  Equal bounds mean an exact selection count; both zero permits only an empty list.
+- Return selections joined by `; ` from `answer_as_str()`, as in the reference.
+- Include allowed choices, minimum/maximum items, and uniqueness in JSON schema.
+- Validate at construction or JSON loading. Subsequent in-place list edits are
+  not automatically revalidated; this increment does not make answers immutable.
+
+The reference's generic factory lowercases choice values and does not enforce
+these duplicate/selection-count rules. The differences are deliberate. Dynamic
+enum construction retains narrowly scoped Mypy annotations, with a further
+annotation for using the runtime enum as the list item type.
+
+### Tests added
+
+Tests cover valid selections and order, case sensitivity, duplicate rejection,
+invalid answer containers, empty and missing answers, selection boundaries,
+invalid configuration types, exact-count limits, choice configuration isolation,
+separate answer lists, JSON round-trips, schema constraints, and a single-option
+question. Case-distinct configured options such as `Yes` and `YES` remain distinct.
+These tests do not establish isolation of agent conversations or live-provider
+compatibility; no agent or LLM is involved.
+
+### Verification results
+
+Baseline before editing: 69 tests passed with 100% coverage; lint, formatting,
+and Mypy passed.
+
+Focused multiple-choice command:
+
+```bash
+.venv/bin/python -m pytest tests/test_multi_categorical_response.py -q --no-cov
+```
+
+Result: **43 passed in 0.08s**. Coverage was disabled for this focused run.
+
+Full-suite command:
+
+```bash
+.venv/bin/python -m pytest -q
+```
+
+Result: **112 passed in 0.17s**, with **100% statement/branch coverage** under the
+project configuration. Ruff lint and Mypy passed after resolving the dynamic-enum
+type-check annotations. Existing single-choice and other response tests still pass.
+Coverage measures the cases executed; it does not prove every possible input or
+human-like survey behaviour.
+
+### Scope
+
+Changed the response-schema module, added one test file, updated the reference
+review, and appended this log entry. The commands guide contained a pre-existing
+user edit and was left untouched. Existing log entries, reference-project files,
+dependencies, and package exports were preserved. No commit, push, or live-model
+call was performed.
+
+## Part 2: Built-in response-type selection
+
+### Purpose
+
+Connect the existing answer models through a single selector so future survey
+questions can name a response type and supply its settings. Reuse the validated
+factories without changing answer encodings or embedding study-specific details.
+
+### Changes made
+
+Added `BuiltInResponseType` and its `get_answer_schema()` method to
+`synthetic_audiences/survey_agent/response_schema.py`.
+
+| Identifier | Selected model or factory | Settings |
+| --- | --- | --- |
+| `free_form` | `FreeFormTextResponse` | None |
+| `binary` | `BinaryResponse` | None |
+| `likert` | `LikertScaleResponse` | None; seven-point scale preserved |
+| `rating` | `create_rating_response` | Required minimum/maximum; optional labels |
+| `categorical` | `create_categorical_response` | Required choices |
+| `multi_categorical` | `create_multi_categorical_response` | Required choices; optional selection limits |
+
+Private Pydantic settings models validate each configuration without silent
+coercion and forbid unexpected fields. The existing factories still enforce
+bounds, choice validity, and selection-limit relationships. Fixed types return
+the original classes; configurable types create models through their existing
+factories. No runtime dependencies or package exports were changed.
+
+### Design decisions and reference differences
+
+- Preserve the reference's enum and selector method names and five existing
+  identifiers; add `rating` for the rebuild's configurable scale.
+- Keep identifiers and categorical choices case-sensitive.
+- Reject unknown identifiers with a message listing supported names.
+- Reject missing, unexpected, or misspelled settings before any respondent runs.
+- Use strict configuration types rather than silently converting strings or booleans.
+- Missing/extra/wrongly typed settings raise Pydantic `ValidationError`;
+  semantic factory errors retain `ValueError`.
+- Record the selector differences in `docs/reference-review.md`.
+
+The selector accepts typed Python settings. It does not parse survey JSON.
+Rating label keys must currently be integers; a policy for JSON's string object
+keys must be designed and tested when survey configuration is introduced.
+No custom-response registry, caching, or agent state was added.
+
+### Example usage
+
+```python
+from synthetic_audiences.survey_agent.response_schema import BuiltInResponseType
+
+Response = BuiltInResponseType("multi_categorical").get_answer_schema(
+    choices=["Smart TV", "Smart Speaker", "Smart Camera"],
+    min_selections=1,
+    max_selections=2,
+)
+answer = Response(response=["Smart TV", "Smart Camera"])
+```
+
+### Tests and verification
+
+Added 43 offline cases in `tests/test_response_type_selection.py` for fixed-model
+identity and encodings, identifier handling, configuration errors, factory
+validation, rating labels/bounds, choice case, selection limits/defaults,
+independent configurations, JSON round-trips, and generated schemas.
+
+Baseline: **112 tests passed** with **100% coverage** before editing.
+
+Focused command:
+
+```bash
+.venv/bin/python -m pytest tests/test_response_type_selection.py -q --no-cov
+```
+
+Result: **43 passed in 0.08s**. This run did not measure coverage.
+
+Full-suite command:
+
+```bash
+.venv/bin/python -m pytest -q
+```
+
+Result: **155 passed in 0.20s**, with **100% measured statement/branch coverage**.
+Mypy passed after using class-qualified enum members in the typed fixed-model
+mapping. No additional type-check suppressions were needed for the selector.
+Coverage and schema tests do not establish human fidelity or live-provider support.
+
+Pre-commit checks were run against the four files changed in this increment:
+Ruff lint/format, Mypy, whitespace, and end-of-file checks passed. YAML/JSON/TOML
+hooks had no matching files and were skipped. `git diff --check` passed.
+Checks were limited to these files to preserve the commands guide's existing edit.
+
+### Files affected
+
+- `synthetic_audiences/survey_agent/response_schema.py`: added selector/settings.
+- `tests/test_response_type_selection.py`: added focused tests.
+- `docs/reference-review.md`: recorded intentional differences.
+- `docs/jdev_docs/dev_log.md`: appended this entry.
+
+Existing multiple-choice work and earlier development entries were preserved. The commands guide's pre-existing
+user edit was left untouched. No reference files, commits, pushes, or real LLM
+calls were involved.
+
+### Possible future work
+
+- Review selection rules and reference differences with the team.
+- Decide separately whether answer objects should become immutable.
+- Design `SurveyQuestion` and `Survey` models with stable identifiers.
+- Connect survey configuration to this selector and define JSON label-key handling.
+- Validate placeholders and their references before asking questions.
+- Introduce custom-type registration when scenario-specific response types need it.
+- Build the fake-model respondent engine after survey loading and rendering work.
+
+### Team review
+
+Pending.
+
+# Development Log 6 - 30 November 2026
+
+## Increment: Survey questions and JSON questionnaire loading
+
+### Purpose
+
+Group questions into a reusable questionnaire. Each question names its answer
+type and settings, and the survey validates that configuration before agents
+eventually answer it. Another research project can supply a different JSON file
+using the same machinery. This increment was authorized after reviewing the
+questionnaire format; it does not introduce an LLM or respondent engine.
+
+### Changes made
+
+All paths below are inside `LLM-Simulation/`:
+
+- Added `synthetic_audiences/survey_agent/survey_schema.py` with `SurveyQuestion`,
+  ordered `Survey`, and `Survey.from_json_path()` for UTF-8 JSON files.
+- Exported `Survey` and `SurveyQuestion` from
+  `synthetic_audiences/survey_agent/__init__.py`.
+- Added `tests/test_survey_schema.py` with 60 offline test cases.
+- Added `docs/jdev_docs/example_survey.json`, a three-question loading example
+  using binary, Likert, and single-choice answers. It is not a validated study
+  questionnaire and does not implement conditional question skipping.
+- Updated `docs/jdev_docs/testing_and_run_commands.md` with focused tests, a
+  runnable loading example, configuration rules, errors, and limitations.
+  Preserved the guide's pre-existing user content.
+- Appended reference differences to `docs/reference-review.md` and this entry
+  to the development log. Earlier log entries remain historical records.
+
+### Design decisions
+
+- A survey is a nonempty JSON array; its order is the question order.
+- Each question requires `question_id`, `question`, and `response_type`.
+  IDs/text must be nonblank strings. IDs are unique within the survey and
+  compared exactly, including case. Text and whitespace are preserved.
+- `response_type_kwargs` defaults to an empty dictionary. Unknown question
+  fields, unknown settings, and invalid answer configurations fail on loading.
+- All six existing built-in answer types reuse the response selector and
+  factories. Encodings, case-sensitive choices, and selection limits remain
+  unchanged. `get_response_schema()` supplies the model for validating an answer.
+- JSON rating-label keys such as `"-1"`, `"0"`, and `"1"` convert to integer
+  keys. Reject ambiguous spellings such as `"01"`, `"+1"`, `"-0"`, or `"1.0"`.
+  Only JSON loading performs this conversion; Python inputs still require
+  integer keys. Other configuration types remain strict.
+- Copy nested answer settings so changes to the original input lists or
+  dictionaries do not change the loaded question. Models remain mutable:
+  assignment and in-place edits after validation are not automatically checked.
+- Invalid JSON/configuration raises Pydantic `ValidationError`. Filesystem and
+  encoding errors propagate to the caller.
+
+The reference permits optional IDs and empty surveys and defers answer-setting
+validation until schema retrieval. These intentional differences are recorded
+in the reference review. The sibling `synthetic-audiences-master/` was read only.
+
+### Tests and verification
+
+Baseline before editing: **155 passed**, with **100% measured statement/branch
+coverage**. Ruff lint, formatting, and Mypy passed.
+
+The new cases exercise all six answer types through JSON, file loading with
+string/Path arguments and Unicode text, question order, exact text/choice case,
+required fields, invalid settings, duplicate IDs, empty surveys, label-key
+conversion and rejection, JSON round-trips, copied settings, error locations,
+missing files, malformed JSON, and the saved example questionnaire.
+
+Focused command:
+
+```bash
+.venv/bin/python -m pytest tests/test_survey_schema.py -v --no-cov
+```
+
+Observed: **60 passed in 0.06s**. Coverage was disabled for this focused run.
+
+Full-suite command:
+
+```bash
+.venv/bin/python -m pytest -q
+```
+
+Observed: **215 passed in 0.24s**, with **100% measured statement/branch
+coverage**, including the new survey module. The 90% coverage gate passed.
+Ruff lint/format checks and Mypy passed. The documented loading command printed
+`Loaded 3 questions`, followed by `q1 binary`, `q2 likert`, and `q3 categorical`.
+Coverage does not establish research validity or agent independence.
+
+### Scope and possible future work
+
+Existing response code, earlier uncommitted work, dependencies, and the sibling
+reference project were preserved. No commit, push, or live-provider call was
+performed. Full pre-commit publishing gates were not run; no publication was
+requested.
+
+Possible next increments are reviewing the study questionnaire with the team,
+defining prior-answer placeholders and their validation, and building an
+offline fake-model respondent to ask questions sequentially. Agent conversation
+isolation needs separate tests once that engine exists. Custom response types,
+branching, personas/conditions, and live-model runs remain future work.
+
+### Team review
+
+Pending.
+
+# Development Log 7 - 8 December 2026
+
+## Increment: Offline sequential survey runner
+
+### Purpose
+
+Practice running a complete questionnaire with predetermined answers before
+connecting an LLM. The runner asks questions in order, validates each answer,
+and associates results with the respondent and question IDs. The user approved
+this increment after reviewing its design. Development Log 6 retains the
+requested 30 November date; this new increment uses today's date.
+
+### Changes made
+
+All paths below are inside `LLM-Simulation/`:
+
+- Added `synthetic_audiences/survey_agent/runner.py` with `run_survey()`,
+  `SurveyResult`, and `SurveyRunError`.
+- Exported those names from `synthetic_audiences/survey_agent/__init__.py`.
+- Added `tests/fakes.py` with an instance-local preset-answer fake adapted from
+  the reference `FakeChatModel`, without LangChain dependencies.
+- Added `tests/test_survey_runner.py` with 30 offline test cases.
+- Updated `docs/jdev_docs/testing_and_run_commands.md` with focused testing,
+  a runnable preset-answer example, expected output, and failure behaviour.
+- Recorded intentional differences in `docs/reference-review.md` and appended
+  this development-log entry.
+
+### Behaviour and design decisions
+
+`run_survey(survey, respondent, respondent_id="participant-a")` accepts a
+callable respondent. For each question, that callable returns a payload such as
+`{"response": 1}`. The runner uses the question's existing response model to
+check the payload. Existing Pydantic answer objects are converted to values and
+revalidated too, preventing post-construction edits from bypassing the rules.
+
+The returned Pydantic `SurveyResult` contains a nonblank respondent ID and an
+`answers` dictionary keyed by question ID. Values keep the existing encodings:
+binary and Likert numbers, rating numbers, exact choice strings, ordered
+multiple-choice lists, and free text. Dictionary insertion order follows the
+questionnaire. Results support JSON serialization, but loading a result alone
+checks its structure, not its answers against a questionnaire.
+
+The runner validates a fresh survey snapshot before any respondent calls and
+passes a separate question copy each time. Results are local to each run;
+the fake's answer cursor and question record belong to its instance. Callers
+must supply independent stateful respondents for different participants. No
+conversation history or other participants' answers are passed to respondents.
+Respondent IDs are caller-assigned and are not globally checked for uniqueness.
+
+An invalid survey or respondent ID fails before any questions are asked. A
+respondent-call or answer-validation error raises `SurveyRunError` with the
+respondent and question IDs, preserving the original exception as its cause.
+The run stops immediately without retries, asking later questions, or returning
+partial results. It cannot undo side effects inside a supplied respondent.
+The fake raises an error when its answer queue is exhausted rather than cycling.
+
+### Tests and verification
+
+Baseline: **215 passed in 0.32s**, with **100% measured statement/branch
+coverage**. Ruff lint, format checks, and Mypy passed before editing.
+
+New cases cover the example JSON questionnaire, question order, all six answer
+types and their encodings, invalid answers/payloads, failure on a later question,
+original exception chaining, fake exhaustion/invalid JSON, invalid respondent
+IDs, revalidation of mutated surveys and answer objects, protected question
+settings, separate runs/results, forced interleaving of two runs with separate
+fakes, copied answer lists, fake input-list isolation, and a fresh run after
+failure. These test software state separation, not live-agent independence or
+research validity.
+
+Focused command:
+
+```bash
+.venv/bin/python -m pytest tests/test_survey_runner.py -q --no-cov
+```
+
+Observed: **30 passed in 0.08s**. This run did not measure coverage.
+
+Full-suite command:
+
+```bash
+.venv/bin/python -m pytest -q
+```
+
+Observed: **245 passed in 0.29s**, with **100% measured statement/branch
+coverage**, including the runner. The 90% gate passed. Ruff lint/format checks
+and Mypy passed. The guide's practice-run command was executed successfully and
+printed `participant-a` with `q1: 1`, `q2: 6`, and `q3: "Smart speaker"`.
+
+### Scope and possible future work
+
+Existing response/survey validation, earlier uncommitted work, previous log
+entries, dependencies, and the sibling `synthetic-audiences-master/` reference
+were preserved. The existing commands-guide user content was retained. No
+commit, push, or live-model call was performed. Full publishing hooks were not
+run because publication was not requested.
+
+This increment does not add conversation history, placeholders, personas,
+conditions, branching, provider adapters, persistent outputs, or checkpointing.
+Next, review the research questionnaire's needs and decide whether prior-answer
+placeholders or persona/condition inputs should be the next small increment.
+A live provider should follow explicit prompt/context design and isolation
+tests. Keep normal testing offline.
+
+### Team review
+
+Pending.

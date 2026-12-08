@@ -1,0 +1,20 @@
+[
+  {
+    "question_id": "q1",
+    "question": "Do you own a smart device?",
+    "response_type": "binary"
+  },
+  {
+    "question_id": "q2",
+    "question": "I trust my smart device.",
+    "response_type": "likert"
+  },
+  {
+    "question_id": "q3",
+    "question": "Which device do you use most?",
+    "response_type": "categorical",
+    "response_type_kwargs": {
+      "choices": ["Smart speaker", "Smart thermostat", "Other"]
+    }
+  }
+]
